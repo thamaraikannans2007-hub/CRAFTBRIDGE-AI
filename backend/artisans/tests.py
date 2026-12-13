@@ -47,3 +47,63 @@ class ArtisanProfileAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["phone"], "+919876543210")
+
+    def test_get_initializes_an_artisan_profile_when_missing(self):
+        self.client.force_authenticate(self.artisan)
+
+        response = self.client.get("/api/artisans/profile/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        profile = ArtisanProfile.objects.get(user=self.artisan)
+        self.assertEqual(response.data["id"], profile.pk)
+        self.assertEqual(response.data["display_name"], "maker")
+        self.assertEqual(response.data["craft"], "")
+        self.assertEqual(response.data["location"], "")
+
+    def test_get_profile_initialization_is_idempotent(self):
+        self.client.force_authenticate(self.artisan)
+
+        first = self.client.get("/api/artisans/profile/")
+        second = self.client.get("/api/artisans/profile/")
+
+        self.assertEqual(first.status_code, status.HTTP_200_OK)
+        self.assertEqual(second.status_code, status.HTTP_200_OK)
+        self.assertEqual(first.data["id"], second.data["id"])
+        self.assertEqual(ArtisanProfile.objects.filter(user=self.artisan).count(), 1)
+
+    def test_artisan_can_complete_profile_initialized_by_get(self):
+        self.client.force_authenticate(self.artisan)
+        initialized = self.client.get("/api/artisans/profile/")
+        self.assertEqual(initialized.status_code, status.HTTP_200_OK)
+
+        response = self.client.post("/api/artisans/profile/", self.payload, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["craft"], "Terracotta pottery")
+        self.assertEqual(ArtisanProfile.objects.filter(user=self.artisan).count(), 1)
+
+    def test_posting_again_to_a_populated_profile_keeps_existing_conflict_behavior(self):
+        ArtisanProfile.objects.create(user=self.artisan, **self.payload)
+        self.client.force_authenticate(self.artisan)
+
+        response = self.client.post("/api/artisans/profile/", self.payload, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(ArtisanProfile.objects.get(user=self.artisan).location, "Kumbharwada")
+
+    def test_customer_cannot_initialize_artisan_profile(self):
+        self.client.force_authenticate(self.customer)
+
+        response = self.client.get("/api/artisans/profile/")
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertFalse(ArtisanProfile.objects.exists())
+
+    def test_public_artisan_directory_hides_incomplete_initialized_profiles(self):
+        self.client.force_authenticate(self.artisan)
+        self.client.get("/api/artisans/profile/")
+
+        response = self.client.get("/api/artisans/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)

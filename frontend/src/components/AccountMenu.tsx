@@ -85,13 +85,13 @@ export function AccountMenu({ roleHint, avatarSrc, imageClassName = "h-8 w-8", b
                   <div className="space-y-2 border-b border-outline-variant/50 py-3 text-sm">
                     {profileLoading ? <p role="status" className="text-on-surface-variant">Loading artisan profile…</p> : profileError ? (
                       <div className="space-y-2"><p role="alert" className="text-error text-xs">{profileError}</p><button type="button" className="text-xs font-semibold text-primary underline" onClick={() => setRetry((count) => count + 1)}>Retry</button></div>
-                    ) : profile ? (
+                    ) : profile && (profile.craft || profile.location || profile.biography || profile.phone) ? (
                       <>
                         <p className="font-medium text-on-surface">{profile.craft}{profile.location ? ` · ${profile.location}` : ""}</p>
                         {profile.phone && <p className="text-xs text-on-surface-variant">{profile.phone}</p>}
                         {profile.biography && <p className="line-clamp-3 text-xs leading-relaxed text-on-surface-variant">{profile.biography}</p>}
                       </>
-                    ) : <p className="text-xs text-on-surface-variant">Artisan profile details have not been added yet.</p>}
+                    ) : <p className="text-xs text-on-surface-variant">Add your craft and location to complete your artisan profile.</p>}
                   </div>
                 )}
                 <div className="space-y-3 py-3 text-xs text-on-surface-variant">

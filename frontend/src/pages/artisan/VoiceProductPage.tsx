@@ -50,8 +50,9 @@ function categoryMatch(suggestion: string, categories: ProductCategory[]): Produ
 
 function getErrorCode(error: unknown): string {
   if (typeof error !== "object" || error === null || !("response" in error)) return "";
-  const response = (error as { response?: { data?: { error_code?: unknown } } }).response;
-  return typeof response?.data?.error_code === "string" ? response.data.error_code : "";
+  const response = (error as { response?: { data?: { error_code?: unknown; code?: unknown } } }).response;
+  if (typeof response?.data?.error_code === "string") return response.data.error_code;
+  return typeof response?.data?.code === "string" ? response.data.code : "";
 }
 
 export default function VoiceProductPage() {
@@ -500,6 +501,9 @@ export default function VoiceProductPage() {
       setTranscriptionPhase("error");
       setErrorMessage(getApiErrorMessage(error));
       const code = getErrorCode(error);
+      const responseStatus = typeof error === "object" && error !== null && "response" in error
+        ? (error as { response?: { status?: number } }).response?.status
+        : undefined;
       setGroqUnavailable([
         "free_tier_confirmation_required",
         "integration_not_configured",
@@ -508,7 +512,9 @@ export default function VoiceProductPage() {
         "free_tier_unavailable",
         "provider_timeout",
         "provider_unavailable",
-      ].includes(code));
+        "unsupported_model_configuration",
+        "DEMO_ACCESS_NOT_INITIALIZED",
+      ].includes(code) || code.startsWith("DEMO_ACCESS_") || responseStatus === 503);
     }
   };
 

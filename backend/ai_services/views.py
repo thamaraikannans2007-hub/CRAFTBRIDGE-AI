@@ -1,3 +1,4 @@
+import logging
 from datetime import timedelta
 
 from django.conf import settings
@@ -52,6 +53,8 @@ from .groq_product_description import GroqProductDescriptionService
 from .price_estimation import estimate_product_price
 from products.serializers import ProductImageSerializer
 
+logger = logging.getLogger(__name__)
+
 
 def job_response(job):
     response_status = status.HTTP_200_OK
@@ -84,6 +87,7 @@ def begin_ai_usage(request, *, module: str, provider: str, model: str = ""):
             request=request, user=request.user, module=module, provider=provider, model=model,
         ), None
     except DemoAccessError as error:
+        logger.warning("ai_usage_rejected module=%s error_code=%s", module, error.code)
         if error.code != "INVALID_IDEMPOTENCY_KEY":
             AIUsageEvent.objects.create(
                 user=request.user,
@@ -145,6 +149,7 @@ class GroqTranscribeVoiceProductView(APIView):
         try:
             result = GroqSpeechService().transcribe(serializer.validated_data["audio"])
         except SpeechTranslationError as error:
+            logger.warning("speech_transcription_failed error_code=%s", error.code)
             usage.finish(success=False, error_code=error.code)
             return Response({
                 "success": False,
@@ -158,6 +163,7 @@ class GroqTranscribeVoiceProductView(APIView):
                 "provider_error_code": error.provider_error_code,
             }, status=error.http_status)
         except AIProviderError as error:
+            logger.warning("speech_transcription_failed error_code=%s", error.code)
             usage.finish(success=False, error_code=error.code)
             return provider_error_response(error)
         usage.finish(success=True)

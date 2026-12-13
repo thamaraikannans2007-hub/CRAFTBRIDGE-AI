@@ -1,5 +1,4 @@
 from rest_framework import permissions, status, viewsets
-from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from drf_spectacular.utils import extend_schema
@@ -10,32 +9,41 @@ from .serializers import ArtisanProfileSerializer, PublicArtisanProfileSerialize
 
 
 class ArtisanProfileViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = ArtisanProfile.objects.select_related("user").all()
     serializer_class = PublicArtisanProfileSerializer
     permission_classes = [permissions.AllowAny]
+
+    def get_queryset(self):
+        # A private profile may be initialized before the artisan fills it in.
+        # Keep those placeholders out of public artisan discovery.
+        return ArtisanProfile.objects.select_related("user").exclude(craft="").exclude(location="")
 
 
 class MyArtisanProfileView(APIView):
     permission_classes = [permissions.IsAuthenticated, IsArtisan]
 
     def get_profile(self, user):
-        try:
-            return user.artisan_profile
-        except ArtisanProfile.DoesNotExist as error:
-            raise NotFound("Create your artisan profile before requesting it.") from error
+        full_name = user.get_full_name().strip()
+        display_name = full_name or user.email.partition("@")[0] or "Artisan"
+        profile, _ = ArtisanProfile.objects.get_or_create(
+            user=user,
+            defaults={"display_name": display_name, "craft": "", "location": ""},
+        )
+        return profile
 
     @extend_schema(responses=ArtisanProfileSerializer)
     def get(self, request):
         return Response(ArtisanProfileSerializer(self.get_profile(request.user)).data)
 
-    @extend_schema(request=ArtisanProfileSerializer, responses={201: ArtisanProfileSerializer, 409: dict})
+    @extend_schema(request=ArtisanProfileSerializer, responses={200: ArtisanProfileSerializer, 201: ArtisanProfileSerializer, 409: dict})
     def post(self, request):
-        if ArtisanProfile.objects.filter(user=request.user).exists():
+        profile = ArtisanProfile.objects.filter(user=request.user).first()
+        if profile and (profile.craft or profile.location):
             return Response({"detail": "An artisan profile already exists. Use PATCH to update it."}, status=status.HTTP_409_CONFLICT)
-        serializer = ArtisanProfileSerializer(data=request.data)
+        serializer = ArtisanProfileSerializer(profile, data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save(user=request.user)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+        response_status = status.HTTP_200_OK if profile else status.HTTP_201_CREATED
+        return Response(serializer.data, status=response_status)
 
     @extend_schema(request=ArtisanProfileSerializer, responses=ArtisanProfileSerializer)
     def patch(self, request):

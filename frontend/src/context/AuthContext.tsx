@@ -18,6 +18,8 @@ export function getApiErrorMessage(error: unknown): string {
     const data = error.response?.data as Record<string, unknown> | undefined;
     const fieldMessage = data ? Object.values(data).flat().find((value) => typeof value === "string") : undefined;
     return (typeof data?.detail === "string" && data.detail)
+      || (typeof data?.message === "string" && data.message)
+      || (typeof data?.error === "string" && data.error)
       || (typeof fieldMessage === "string" && fieldMessage)
       || "Unable to connect to CraftBridge. Please try again.";
   }
