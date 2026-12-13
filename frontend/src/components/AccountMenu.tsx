@@ -79,6 +79,7 @@ export function AccountMenu({ roleHint, avatarSrc, imageClassName = "h-8 w-8", b
                     <span className="mt-1 inline-flex rounded-full bg-secondary-container px-2 py-0.5 text-[11px] font-medium text-on-secondary-container">
                       {user.role === "artisan" ? "Artisan workspace" : "Buyer account"}
                     </span>
+                    {user.is_demo_account && <span className="ml-1 mt-1 inline-flex rounded-full bg-primary-fixed px-2 py-0.5 text-[11px] font-semibold text-on-primary-fixed">Reviewer demo</span>}
                   </div>
                 </div>
                 {user.role === "artisan" && (

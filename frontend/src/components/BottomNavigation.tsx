@@ -34,7 +34,7 @@ export function BottomNavigation({ variant, active }: BottomNavigationProps) {
               <MaterialIcon className="text-[32px]">mic</MaterialIcon>
             </Link>
           </div>
-          <NavItem to={routePaths.conversations} icon="forum" label="Orders" active={active === "orders"} className="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl transition-all group [&_.material-symbols-outlined]:text-[24px]" />
+          <NavItem to={routePaths.buyerPurchases} icon="shopping_bag" label="Purchases" active={active === "purchases"} className="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl transition-all group [&_.material-symbols-outlined]:text-[24px]" />
           <NavItem to={routePaths.artisanStory} icon="auto_stories" label="Stories" active={active === "stories"} className="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl transition-all group [&_.material-symbols-outlined]:text-[24px]" />
         </div>
       </nav>
@@ -53,7 +53,7 @@ export function BottomNavigation({ variant, active }: BottomNavigationProps) {
             </Link>
             <span className="font-label-sm text-label-sm text-primary font-bold mt-1">Voice</span>
           </div>
-          <NavItem to={routePaths.sellEverywhere} icon="storefront" label="Business" active={active === "business"} className="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[48px] py-1 transition-colors [&_.material-symbols-outlined]:text-[24px]" />
+          <NavItem to={routePaths.artisanSales} icon="receipt_long" label="Sales" active={active === "sales"} className="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[48px] py-1 transition-colors [&_.material-symbols-outlined]:text-[24px]" />
           <NavItem to={routePaths.assistant} icon="forum" label="Sahayak" active={active === "sahayak"} className="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[48px] py-1 transition-colors [&_.material-symbols-outlined]:text-[24px]" />
         </div>
       </nav>

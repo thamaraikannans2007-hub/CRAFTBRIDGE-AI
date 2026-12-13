@@ -10,8 +10,8 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "email", "first_name", "last_name", "full_name", "role", "date_joined"]
-        read_only_fields = ["id", "email", "role", "date_joined"]
+        fields = ["id", "email", "first_name", "last_name", "full_name", "role", "is_demo_account", "date_joined"]
+        read_only_fields = ["id", "email", "role", "is_demo_account", "date_joined"]
 
     def get_full_name(self, user: User) -> str:
         return user.get_full_name()
@@ -36,6 +36,30 @@ class RegistrationSerializer(serializers.ModelSerializer):
 
 class LogoutSerializer(serializers.Serializer):
     refresh = serializers.CharField()
+
+
+class ReviewerDemoLoginSerializer(serializers.Serializer):
+    demo_role = serializers.ChoiceField(choices=["buyer", "auction_buyer"])
+
+
+class ReviewerDemoAccountSerializer(serializers.Serializer):
+    demo_role = serializers.ChoiceField(choices=["buyer", "auction_buyer"])
+    email = serializers.EmailField()
+    name = serializers.CharField()
+    description = serializers.CharField()
+
+
+class ReviewerDemoAvailabilitySerializer(serializers.Serializer):
+    enabled = serializers.BooleanField()
+    starts_at = serializers.DateTimeField(allow_null=True)
+    expires_at = serializers.DateTimeField(allow_null=True)
+    accounts = ReviewerDemoAccountSerializer(many=True)
+
+
+class ReviewerDemoSessionSerializer(serializers.Serializer):
+    access = serializers.CharField()
+    refresh = serializers.CharField()
+    user = UserSerializer()
 
 
 class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):

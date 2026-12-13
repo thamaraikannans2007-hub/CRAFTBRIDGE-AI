@@ -28,6 +28,11 @@ class Category(models.Model):
 
 
 class Product(models.Model):
+    class PurchaseMode(models.TextChoices):
+        NORMAL = "normal", "Normal product"
+        AUCTION = "auction", "Auction"
+        BOOKING = "booking", "Booking offer"
+
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="products")
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     title = models.CharField(max_length=160)
@@ -37,6 +42,7 @@ class Product(models.Model):
     keywords = models.JSONField(default=list, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
     stock_quantity = models.PositiveIntegerField(default=1)
+    purchase_mode = models.CharField(max_length=12, choices=PurchaseMode.choices, default=PurchaseMode.NORMAL)
     is_published = models.BooleanField(default=False)
     published_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

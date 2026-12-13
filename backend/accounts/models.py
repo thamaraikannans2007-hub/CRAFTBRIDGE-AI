@@ -41,6 +41,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     first_name = models.CharField(max_length=150, blank=True)
     last_name = models.CharField(max_length=150, blank=True)
     role = models.CharField(max_length=12, choices=Role.choices, default=Role.CUSTOMER)
+    is_demo_account = models.BooleanField(default=False, db_index=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     date_joined = models.DateTimeField(auto_now_add=True)
@@ -52,7 +53,13 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     class Meta:
         ordering = ["-date_joined"]
-        constraints = [models.CheckConstraint(condition=Q(role__in=["artisan", "customer"]), name="user_valid_role")]
+        constraints = [
+            models.CheckConstraint(condition=Q(role__in=["artisan", "customer"]), name="user_valid_role"),
+            models.CheckConstraint(
+                condition=Q(is_demo_account=False) | Q(role="customer", is_staff=False, is_superuser=False),
+                name="demo_account_is_nonprivileged_buyer",
+            ),
+        ]
 
     def __str__(self) -> str:
         return self.email

@@ -16,6 +16,7 @@ interface SidebarLink {
 const artisanLinks: SidebarLink[] = [
   { label: "Overview", icon: "cottage", to: routePaths.artisanHub },
   { label: "Products", icon: "inventory_2", to: routePaths.smartCatalog },
+  { label: "Sales & bookings", icon: "receipt_long", to: routePaths.artisanSales },
   { label: "Add with voice", icon: "mic", to: routePaths.voiceProduct },
   { label: "Business overview", icon: "analytics", to: routePaths.studioDashboard },
   { label: "Work & gigs", icon: "handyman", to: routePaths.workAvailability },
@@ -25,6 +26,7 @@ const artisanLinks: SidebarLink[] = [
 
 const buyerLinks: SidebarLink[] = [
   { label: "Discover", icon: "storefront", to: routePaths.discover },
+  { label: "Cart & purchases", icon: "shopping_bag", to: routePaths.buyerPurchases },
   { label: "Custom requests", icon: "assignment", to: routePaths.customRequest },
   { label: "Conversations", icon: "forum", to: routePaths.conversations },
   { label: "Craft stories", icon: "auto_stories", to: routePaths.artisanStory },

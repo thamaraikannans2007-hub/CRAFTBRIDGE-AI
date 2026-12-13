@@ -88,8 +88,26 @@ class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
         fields = ["id", "owner_id", "category", "category_detail", "title", "description", "price",
-                  "source_transcription", "tags", "keywords", "stock_quantity", "is_published", "published_at", "images", "created_at", "updated_at"]
+                  "source_transcription", "tags", "keywords", "stock_quantity", "purchase_mode", "is_published", "published_at", "images", "created_at", "updated_at"]
         read_only_fields = ["id", "owner_id", "is_published", "published_at", "created_at", "updated_at", "images"]
+
+    def validate_purchase_mode(self, value):
+        if self.instance and self.instance.is_published and value != self.instance.purchase_mode:
+            raise serializers.ValidationError("Unpublish the product before changing its purchase mode.")
+        if self.instance and value != self.instance.purchase_mode:
+            from commerce.models import Auction, BookingOffer
+
+            try:
+                if self.instance.auction.bids.exists():
+                    raise serializers.ValidationError("A product with bid history cannot change its purchase mode.")
+            except Auction.DoesNotExist:
+                pass
+            try:
+                if self.instance.booking_offer.bookings.exists():
+                    raise serializers.ValidationError("A product with booking history cannot change its purchase mode.")
+            except BookingOffer.DoesNotExist:
+                pass
+        return value
 
 
 class SafeImageField(serializers.ImageField):

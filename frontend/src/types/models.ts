@@ -40,7 +40,24 @@ export interface AccountUser {
   last_name: string;
   full_name: string;
   role: AccountRole;
+  is_demo_account: boolean;
   date_joined: string;
+}
+
+export type ReviewerDemoRole = "buyer" | "auction_buyer";
+
+export interface ReviewerDemoAccount {
+  demo_role: ReviewerDemoRole;
+  email: string;
+  name: string;
+  description: string;
+}
+
+export interface ReviewerDemoAvailability {
+  enabled: boolean;
+  starts_at: string | null;
+  expires_at: string | null;
+  accounts: ReviewerDemoAccount[];
 }
 
 export interface ArtisanProfile {

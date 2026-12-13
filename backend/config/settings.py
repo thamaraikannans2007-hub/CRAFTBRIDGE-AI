@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     "accounts",
     "artisans",
     "products",
+    "commerce",
     "marketplace",
     "integrations",
     "opportunities",
@@ -241,7 +242,7 @@ else:
     }
 
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework_simplejwt.authentication.JWTAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["accounts.authentication.ReviewerAwareJWTAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
@@ -257,6 +258,8 @@ REST_FRAMEWORK = {
         "translation": "10/hour",
         "listing_generation": "10/hour",
         "login": "10/hour",
+        "reviewer_demo_login": "10/hour",
+        "reviewer_demo_status": "60/hour",
         "registration": "5/hour",
         "token_refresh": "30/hour",
         "product_upload": "20/hour",
@@ -400,6 +403,56 @@ if not 1 <= SUPABASE_SIGNED_URL_TTL <= 604800:
     raise ImproperlyConfigured("SUPABASE_SIGNED_URL_TTL must be between 1 and 604800 seconds.")
 AI_PROVIDER_URL = os.getenv("AI_PROVIDER_URL", "").rstrip("/")
 AI_PROVIDER_API_KEY = os.getenv("AI_PROVIDER_API_KEY", "")
+
+# Razorpay is test-only by default. Test and live credentials are kept in
+# separate variables so enabling one mode cannot accidentally reuse the other.
+RAZORPAY_MODE = os.getenv("RAZORPAY_MODE", "test").strip().lower()
+if RAZORPAY_MODE not in {"test", "live"}:
+    raise ImproperlyConfigured("RAZORPAY_MODE must be either 'test' or 'live'.")
+RAZORPAY_LIVE_ENABLED = env_bool("RAZORPAY_LIVE_ENABLED", False)
+_razorpay_test_key_id = os.getenv("RAZORPAY_TEST_KEY_ID", os.getenv("RAZORPAY_KEY_ID", "")).strip()
+_razorpay_test_key_secret = os.getenv("RAZORPAY_TEST_KEY_SECRET", os.getenv("RAZORPAY_KEY_SECRET", "")).strip()
+_razorpay_test_webhook_secret = os.getenv("RAZORPAY_TEST_WEBHOOK_SECRET", os.getenv("RAZORPAY_WEBHOOK_SECRET", "")).strip()
+_razorpay_live_key_id = os.getenv("RAZORPAY_LIVE_KEY_ID", "").strip()
+_razorpay_live_key_secret = os.getenv("RAZORPAY_LIVE_KEY_SECRET", "").strip()
+_razorpay_live_webhook_secret = os.getenv("RAZORPAY_LIVE_WEBHOOK_SECRET", "").strip()
+if RAZORPAY_MODE == "live":
+    RAZORPAY_KEY_ID = _razorpay_live_key_id if RAZORPAY_LIVE_ENABLED else ""
+    RAZORPAY_KEY_SECRET = _razorpay_live_key_secret if RAZORPAY_LIVE_ENABLED else ""
+    RAZORPAY_WEBHOOK_SECRET = _razorpay_live_webhook_secret if RAZORPAY_LIVE_ENABLED else ""
+else:
+    RAZORPAY_KEY_ID = _razorpay_test_key_id
+    RAZORPAY_KEY_SECRET = _razorpay_test_key_secret
+    RAZORPAY_WEBHOOK_SECRET = _razorpay_test_webhook_secret
+RAZORPAY_API_BASE_URL = os.getenv("RAZORPAY_API_BASE_URL", "https://api.razorpay.com/v1").rstrip("/")
+_razorpay_api_url = urlparse(RAZORPAY_API_BASE_URL)
+if _razorpay_api_url.scheme != "https" or not _razorpay_api_url.netloc:
+    raise ImproperlyConfigured("RAZORPAY_API_BASE_URL must be a valid HTTPS URL.")
+
+
+def reviewer_demo_datetime(name: str):
+    value = os.getenv(name, "").strip()
+    if not value:
+        return None
+    try:
+        parsed = DateTime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        raise ImproperlyConfigured(f"{name} must be a timezone-aware ISO-8601 timestamp.") from None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ImproperlyConfigured(f"{name} must include a timezone.")
+    return parsed
+
+
+REVIEWER_DEMO_ENABLED = env_bool("REVIEWER_DEMO_ENABLED", False)
+REVIEWER_DEMO_START_AT = reviewer_demo_datetime("REVIEWER_DEMO_START_AT")
+REVIEWER_DEMO_EXPIRES_AT = reviewer_demo_datetime("REVIEWER_DEMO_EXPIRES_AT")
+if REVIEWER_DEMO_ENABLED:
+    if REVIEWER_DEMO_START_AT is None or REVIEWER_DEMO_EXPIRES_AT is None:
+        raise ImproperlyConfigured("Configure both reviewer demo timestamps before enabling reviewer login.")
+    if REVIEWER_DEMO_EXPIRES_AT <= REVIEWER_DEMO_START_AT:
+        raise ImproperlyConfigured("REVIEWER_DEMO_EXPIRES_AT must be later than REVIEWER_DEMO_START_AT.")
+    if REVIEWER_DEMO_EXPIRES_AT - REVIEWER_DEMO_START_AT > timedelta(days=7):
+        raise ImproperlyConfigured("Reviewer access windows cannot exceed seven days.")
 
 # Groq usage is disabled until an administrator verifies that the account is
 # on its no-billing Free tier. This protects against sending audio to a paid

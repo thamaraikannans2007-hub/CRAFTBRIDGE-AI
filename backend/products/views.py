@@ -59,6 +59,10 @@ class ProductViewSet(viewsets.ModelViewSet):
                 errors["price"] = "Enter a selling price greater than zero before publishing."
             if product.stock_quantity < 1:
                 errors["stock_quantity"] = "Add at least one item to inventory before publishing."
+            if product.purchase_mode == Product.PurchaseMode.AUCTION and not hasattr(product, "auction"):
+                errors["purchase_mode"] = "Configure auction dates and starting bid before publishing."
+            if product.purchase_mode == Product.PurchaseMode.BOOKING and not hasattr(product, "booking_offer"):
+                errors["purchase_mode"] = "Configure booking price and availability before publishing."
             if not ProductImage.objects.filter(product=product).exclude(original_image="").exists():
                 errors["images"] = "Upload at least one product image before publishing."
             if errors:

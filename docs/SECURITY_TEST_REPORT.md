@@ -1,20 +1,18 @@
 # Security Test Report
 
-## Checks performed
+## Automated coverage executed
 
-| Area | Result | Detail |
-|---|---|---|
-| AI demo gate and expiry logic | **PASS, automated** | Tests cover pre-start, active, expiry, shutdown, module gating, usage limits, idempotency and superuser authorization. |
-| AI admin authorization | **PASS, automated** | Normal authenticated users are rejected by the demo administration endpoint tests; Django demo admin views are superuser-only. |
-| Usage log privacy | **PASS, automated** | Tests assert submitted prompt/content and provider keys are not recorded in usage events. IP/idempotency identifiers are HMAC-hashed. |
-| Secret-pattern source scan | **PASS, limited** | No common key-like patterns found in scanned application source/config files. `.env`, dependency trees, build output and VCS metadata were excluded. One JWT-like byte sequence was found in the ignored local `backend/db.sqlite3`; it was not printed or treated as a credential. |
-| Frontend secret references | **PASS, limited** | No references to `HF_TOKEN`, `GROQ_API_KEY`, `AI_PROVIDER_API_KEY`, or `SUPABASE_SERVICE_ROLE_KEY` in `src`/`public`. |
-| Django production security checks | **WARNING** | `check --deploy` under test settings reports missing HSTS, SSL redirect, secure session/CSRF cookies, and `DEBUG=True`. Production settings were not evaluated. |
-| Dependency vulnerability scan | **NOT TESTED** | No npm/pip advisory scan was executed. |
-| Live CORS, Supabase RLS, Render secret/source-map review | **NOT TESTED** | No deployed infrastructure or production policies were accessed. |
+The isolated Django suite passed **158 tests**. Existing tests cover authentication and role restrictions, ownership isolation for products/images/enquiries/opportunities, public/private profile fields, image type and size validation, rate limits, payment signature checks, provider error handling, and AI usage gates. The added contract checks verify protected artisan and AI endpoints reject unauthenticated requests.
 
-## Security boundaries
+Bandit completed over the app and QA source at the configured threshold: no medium or high findings; it reported 24 low-severity findings. The repository's selected Ruff check passed. `pip-audit --local` could not reach the advisory service, so dependency vulnerabilities remain **unverified**.
 
-Local settings show secrets available only to Django. This is a presence check; it does not prove those values are correctly scoped, rotated, or configured only on Render. No secret values were emitted in test output or reports. The local database binary and `.env` are gitignored, but repository tracking status could not be verified because the local `.git` worktree metadata points to an unavailable `C:/Users/KANNAN` path.
+Tests use SQLite and mock external services. They do not prove live Supabase RLS or service-role-key scope, production CORS/CSRF settings, Render secret isolation, Redis availability, or live authorization behavior.
 
-No penetration test, SQL injection/XSS scanner, dependency scanner, JWT lifecycle matrix, or cross-user IDOR test against a deployed service was performed. No external system was attacked.
+## Not executed
+
+- npm audit or a dedicated penetration scanner in this run.
+- Production endpoint/security probes; outbound network was unavailable.
+- Supabase policy, bucket access, or production data checks.
+- Cross-origin browser requests against the deployed domains.
+
+No secret values are included in the reports or QA logs. No production records, payments, object storage, or provider quotas were touched.

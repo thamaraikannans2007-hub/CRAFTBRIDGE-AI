@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import axios from "axios";
 import { apiClient, authTokenStorage } from "../services/apiClient";
-import type { AccountRole, AccountUser, LoginResponse } from "../types/models";
+import type { AccountRole, AccountUser, LoginResponse, ReviewerDemoRole } from "../types/models";
+import { loginAsReviewerDemo } from "../services/reviewerDemoService";
 
 interface AuthContextValue {
   user: AccountUser | null;
   isLoading: boolean;
   login: (email: string, password: string, expectedRole: AccountRole) => Promise<void>;
+  loginReviewerDemo: (demoRole: ReviewerDemoRole) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<AccountUser | null>;
 }
@@ -72,6 +74,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(response.data.user);
   }, []);
 
+  const loginReviewerDemo = useCallback(async (demoRole: ReviewerDemoRole) => {
+    const result = await loginAsReviewerDemo(demoRole);
+    authTokenStorage.save(result.access, result.refresh);
+    setUser(result.user);
+  }, []);
+
   const logout = useCallback(async () => {
     const refresh = authTokenStorage.getRefresh();
     try {
@@ -83,7 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, isLoading, login, loginReviewerDemo, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

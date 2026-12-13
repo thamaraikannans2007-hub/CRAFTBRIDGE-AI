@@ -2,17 +2,73 @@ import { StitchScreen } from "../../layouts/StitchScreen";
 import { MaterialIcon } from "../../components/MaterialIcon";
 import { ImageWithFallback } from "../../components/ImageWithFallback";
 import { useNavigate } from "react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useAuth, getApiErrorMessage } from "../../context/AuthContext";
 import { apiClient } from "../../services/apiClient";
+import { getReviewerDemoAvailability } from "../../services/reviewerDemoService";
+import type { ReviewerDemoAvailability, ReviewerDemoRole } from "../../types/models";
 import craftbridgeLogo from "../../assets/craftbridge-logo.jpeg";
+
+const reviewerDemoOptions = [
+  {
+    demo_role: "buyer",
+    email: "reviewer.buyer@craftbridge.demo",
+    name: "Buyer demo",
+    description: "Browse products, use the cart, book offers, and try Test Mode checkout.",
+    icon: "storefront",
+    button: "Continue as Buyer",
+  },
+  {
+    demo_role: "auction_buyer",
+    email: "reviewer.auction@craftbridge.demo",
+    name: "Auction buyer demo",
+    description: "Explore auctions, place bids, and review winner payment flows.",
+    icon: "gavel",
+    button: "Continue as Auction Buyer",
+  },
+] as const;
 
 export default function WelcomePage() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, loginReviewerDemo } = useAuth();
   const [loginError, setLoginError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [registerRole, setRegisterRole] = useState<"artisan" | "customer" | null>(null);
+  const [reviewerDemo, setReviewerDemo] = useState<ReviewerDemoAvailability | null>(null);
+  const [reviewerDemoLoading, setReviewerDemoLoading] = useState(true);
+  const [reviewerDemoBusy, setReviewerDemoBusy] = useState(false);
+  const [reviewerDemoError, setReviewerDemoError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    void getReviewerDemoAvailability()
+      .then((availability) => { if (active) setReviewerDemo(availability); })
+      .catch((error: unknown) => { if (active) setReviewerDemoError(getApiErrorMessage(error)); })
+      .finally(() => { if (active) setReviewerDemoLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const handleReviewerDemoLogin = async (demoRole: ReviewerDemoRole) => {
+    setReviewerDemoBusy(true);
+    setReviewerDemoError("");
+    try {
+      await loginReviewerDemo(demoRole);
+      navigate("/marketplace");
+    } catch (error) {
+      setReviewerDemoError(getApiErrorMessage(error));
+    } finally {
+      setReviewerDemoBusy(false);
+    }
+  };
+
+  const refreshReviewerDemoAvailability = () => {
+    setReviewerDemoLoading(true);
+    setReviewerDemoError("");
+    void getReviewerDemoAvailability()
+      .then(setReviewerDemo)
+      .catch((error: unknown) => setReviewerDemoError(getApiErrorMessage(error)))
+      .finally(() => setReviewerDemoLoading(false));
+  };
 
   const handleLogin = async (event: FormEvent<HTMLFormElement>, role: "artisan" | "customer") => {
     event.preventDefault();
@@ -432,6 +488,34 @@ export default function WelcomePage() {
             </article>
             {"\n"}
           </div>
+          <section aria-labelledby="reviewer-demo-title" className="space-y-4 rounded-2xl border border-primary/15 bg-gradient-to-br from-primary-fixed/45 via-surface-container-low to-tertiary-fixed/35 p-4 shadow-sm sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary shadow-sm"><MaterialIcon className="text-[15px]">verified_user</MaterialIcon>Quick reviewer access</p>
+                <h2 id="reviewer-demo-title" className="mt-2 text-lg font-bold text-on-surface">Try CraftBridge as a buyer</h2>
+                <p className="mt-1 max-w-2xl text-sm text-on-surface-variant">Use the dedicated reviewer accounts to explore the buyer marketplace and auction flow. No password is shown or stored in this page.</p>
+              </div>
+              {reviewerDemoLoading
+                ? <span role="status" className="inline-flex items-center gap-2 text-xs text-on-surface-variant"><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />Checking access</span>
+                : reviewerDemo?.enabled
+                  ? <span className="rounded-full bg-tertiary-fixed px-2.5 py-1 text-xs font-semibold text-on-tertiary-fixed">Access enabled{reviewerDemo.expires_at ? ` until ${new Date(reviewerDemo.expires_at).toLocaleDateString()}` : ""}</span>
+                  : <button type="button" onClick={refreshReviewerDemoAvailability} className="text-xs font-semibold text-primary underline">{reviewerDemoError ? "Retry access check" : "Access not enabled"}</button>}
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {reviewerDemoOptions.map((option) => <article key={option.demo_role} className="flex flex-col rounded-xl border border-outline-variant/50 bg-surface/90 p-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-fixed text-primary"><MaterialIcon>{option.icon}</MaterialIcon></span>
+                  <div className="min-w-0"><h3 className="font-semibold text-on-surface">{option.name}</h3><p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{option.description}</p></div>
+                </div>
+                <p className="mt-3 truncate rounded-lg bg-surface-container-low px-3 py-2 text-xs text-on-surface-variant">Demo account: <span className="font-medium text-on-surface">{option.email}</span></p>
+                <button type="button" disabled={!reviewerDemo?.enabled || reviewerDemoBusy || reviewerDemoLoading} onClick={() => void handleReviewerDemoLogin(option.demo_role)} className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-semibold text-on-primary shadow-sm transition hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-50">
+                  {reviewerDemoBusy ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-on-primary/30 border-t-on-primary" /> : <MaterialIcon>login</MaterialIcon>}{option.button}
+                </button>
+              </article>)}
+            </div>
+            {reviewerDemoError && <p role="alert" className="rounded-lg border border-error/20 bg-error-container px-3 py-2 text-sm text-on-error-container">{reviewerDemoError}</p>}
+            {!reviewerDemoLoading && !reviewerDemo?.enabled && !reviewerDemoError && <p className="text-xs text-on-surface-variant">Reviewer login is disabled until the backend owner configures its access window and provisions the two demo accounts.</p>}
+          </section>
           {"\n"}
           {"\n"}
           <footer className="pt-space-xs text-center px-4">

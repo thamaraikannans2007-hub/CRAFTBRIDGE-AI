@@ -12,7 +12,7 @@ class MarketplaceProductListView(generics.ListAPIView):
 
     def get_queryset(self):
         products = Product.objects.filter(is_published=True).select_related(
-            "owner", "owner__artisan_profile", "category"
+            "owner", "owner__artisan_profile", "category", "auction", "booking_offer"
         ).prefetch_related("images")
         search = self.request.query_params.get("search", "").strip()
         category = self.request.query_params.get("category", "").strip()
@@ -35,7 +35,7 @@ class MarketplaceProductDetailView(generics.RetrieveAPIView):
     permission_classes = [permissions.AllowAny]
     serializer_class = MarketplaceProductSerializer
     queryset = Product.objects.filter(is_published=True).select_related(
-        "owner", "owner__artisan_profile", "category"
+        "owner", "owner__artisan_profile", "category", "auction", "booking_offer"
     ).prefetch_related("images")
 
 

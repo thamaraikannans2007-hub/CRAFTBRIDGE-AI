@@ -43,6 +43,7 @@ jobs:
       - run: python manage.py check --settings=config.test_settings
       - run: python manage.py makemigrations --check --dry-run --settings=config.test_settings
       - run: python manage.py test --settings=config.test_settings
+      - run: python -m pytest
       - run: python manage.py spectacular --validate --file /tmp/craftbridge-openapi.yaml --settings=config.test_settings
       - run: ruff check accounts artisans ai_services config enquiries marketplace opportunities products --select E4,E7,E9,F --exclude '**/migrations/**'
       - run: bandit -r accounts artisans ai_services config enquiries marketplace opportunities products -x '*/migrations/*' -ll

@@ -20,6 +20,8 @@ export const routePaths = {
   customRequest: "/buyer/request",
   artisanStory: "/artisan/story",
   productPage: "/marketplace/product",
+  buyerPurchases: "/buyer/purchases",
+  artisanSales: "/artisan/sales",
 } as const;
 
 export type RouteKey = keyof typeof routePaths;

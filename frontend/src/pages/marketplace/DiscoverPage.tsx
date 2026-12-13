@@ -18,17 +18,24 @@ function currency(value: string) {
 
 function ProductCard({ product }: { product: PublicMarketplaceProduct }) {
   const image = product.images.find((item) => item.listing_image_url)?.listing_image_url ?? "";
+  const purchaseLabel = product.purchase_mode === "auction" ? "Auction" : product.purchase_mode === "booking" ? "Booking offer" : "Buy now";
+  const displayPrice = product.purchase_mode === "auction"
+    ? product.auction_details?.starting_price ?? product.price
+    : product.purchase_mode === "booking"
+      ? product.booking_details?.booking_price ?? product.price
+      : product.price;
   return (
     <Link to={`/marketplace/products/${product.id}`} className="group overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[4/3] bg-surface-container">
         {image ? <ImageWithFallback alt={product.title} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" src={image} /> : <div className="flex h-full w-full items-center justify-center text-outline"><MaterialIcon className="text-[40px]">image</MaterialIcon></div>}
         {product.category_detail?.name && <span className="absolute left-3 top-3 rounded-full bg-surface-container-lowest/90 px-2.5 py-1 text-xs font-semibold text-on-surface shadow-sm">{product.category_detail.name}</span>}
+        <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-on-primary shadow-sm">{purchaseLabel}</span>
       </div>
       <div className="space-y-2 p-4">
         <h2 className="line-clamp-2 font-headline-sm leading-snug text-on-surface">{product.title}</h2>
         <p className="line-clamp-2 text-sm leading-relaxed text-on-surface-variant">{product.description}</p>
         <div className="flex items-center justify-between gap-2 pt-1">
-          <span className="font-headline-sm font-bold text-primary">{currency(product.price)}</span>
+          <span className="font-headline-sm font-bold text-primary">{currency(displayPrice)}{product.purchase_mode === "auction" ? " start" : product.purchase_mode === "booking" ? " booking" : ""}</span>
           <span className="truncate text-xs text-on-surface-variant">{product.artisan?.name || "CraftBridge artisan"}</span>
         </div>
       </div>

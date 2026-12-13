@@ -38,6 +38,7 @@ export interface ProductRecord {
   category: number | null;
   price: string;
   stock_quantity: number;
+  purchase_mode: "normal" | "auction" | "booking";
   tags: string[];
   keywords: string[];
   is_published: boolean;
@@ -50,6 +51,7 @@ export interface ProductWritePayload {
   category: number;
   price: string;
   stock_quantity: number;
+  purchase_mode: "normal" | "auction" | "booking";
   tags: string[];
   keywords: string[];
 }

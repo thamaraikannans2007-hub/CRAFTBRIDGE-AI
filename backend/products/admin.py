@@ -18,7 +18,7 @@ class ProductImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("title", "owner", "category", "price", "stock_quantity", "is_published")
-    list_filter = ("is_published", "category")
+    list_display = ("title", "owner", "category", "purchase_mode", "price", "stock_quantity", "is_published")
+    list_filter = ("is_published", "purchase_mode", "category")
     search_fields = ("title", "description", "owner__email")
     inlines = (ProductImageInline,)

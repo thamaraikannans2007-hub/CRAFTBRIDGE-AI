@@ -23,6 +23,8 @@ const ArtisanStoryPage = lazy(() => import("./pages/artisan/ArtisanStoryPage"));
 const DiscoverPage = lazy(() => import("./pages/marketplace/DiscoverPage"));
 const PublicProductPage = lazy(() => import("./pages/marketplace/PublicProductPage"));
 const LeatherProductPage = lazy(() => import("./pages/marketplace/LeatherProductPage"));
+const BuyerPurchasesPage = lazy(() => import("./pages/buyer/BuyerPurchasesPage"));
+const ArtisanSalesPage = lazy(() => import("./pages/artisan/ArtisanSalesPage"));
 
 function RouteLoading() {
   return (
@@ -55,6 +57,7 @@ export default function App() {
           <Route path="/artisan/assistant" element={<RoleRoute role="artisan"><VoiceAssistantPage /></RoleRoute>} />
           <Route path="/buyer/assistant" element={<RoleRoute role="customer"><VoiceAssistantPage role="customer" /></RoleRoute>} />
           <Route path="/artisan/home" element={<RoleRoute role="artisan"><ArtisanHubPage /></RoleRoute>} />
+          <Route path="/artisan/sales" element={<RoleRoute role="artisan"><ArtisanSalesPage /></RoleRoute>} />
           <Route path="/artisan/product-analysis" element={<RoleRoute role="artisan"><ProductAnalysisPage /></RoleRoute>} />
           <Route path="/artisan/products/new" element={<RoleRoute role="artisan"><CreateProductPage /></RoleRoute>} />
           <Route path="/artisan/dashboard" element={<RoleRoute role="artisan"><StudioDashboardPage /></RoleRoute>} />
@@ -68,6 +71,7 @@ export default function App() {
           <Route path="/artisan/products/review" element={<RoleRoute role="artisan"><ProductReviewPage /></RoleRoute>} />
           <Route path="/artisan/publish" element={<RoleRoute role="artisan"><MarketplacePublishPage /></RoleRoute>} />
           <Route path="/marketplace" element={<DiscoverPage />} />
+          <Route path="/buyer/purchases" element={<RoleRoute role="customer"><BuyerPurchasesPage /></RoleRoute>} />
           <Route path="/marketplace/products/:productId" element={<PublicProductPage />} />
           <Route path="/artisan/stock" element={<RoleRoute role="artisan"><StockUpdatePage /></RoleRoute>} />
           <Route path="/buyer/request" element={<RoleRoute role="customer"><CustomRequestPage /></RoleRoute>} />
