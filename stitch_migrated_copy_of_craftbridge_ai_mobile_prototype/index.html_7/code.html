@@ -1,0 +1,380 @@
+<!DOCTYPE html><html class="h-full" lang="en" style><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100%; background-color: #fef8f4; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary": "#ffffff", "error": "#ba1a1a", "surface": "#fef8f4", "on-error-container": "#93000a", "outline-variant": "#dec0b7", "on-error": "#ffffff", "on-surface": "#1d1b19", "tertiary-container": "#507e64", "on-tertiary-fixed-variant": "#214f38", "secondary-fixed-dim": "#e3bfb2", "surface-container-low": "#f8f2ee", "outline": "#8a726a", "surface-container": "#f3ede9", "error-container": "#ffdad6", "on-secondary-container": "#795c52", "surface-container-highest": "#e7e1dd", "on-tertiary-fixed": "#002112", "surface-container-lowest": "#ffffff", "surface-dim": "#dfd9d5", "surface-tint": "#a23e18", "tertiary-fixed": "#bceece", "on-secondary-fixed": "#2a170f", "primary-fixed": "#ffdbcf", "surface-container-high": "#ede7e3", "inverse-primary": "#ffb59c", "on-primary-container": "#fffbff", "tertiary": "#37654c", "on-tertiary-container": "#f6fff6", "inverse-on-surface": "#f6f0ec", "on-surface-variant": "#57423b", "background": "#fef8f4", "inverse-surface": "#32302e", "surface-variant": "#e7e1dd", "secondary": "#74584e", "tertiary-fixed-dim": "#a0d2b3", "secondary-container": "#fed8ca", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#5a4137", "primary": "#9f3c16", "secondary-fixed": "#ffdbce", "on-primary-fixed-variant": "#822801", "on-background": "#1d1b19", "on-primary-fixed": "#390c00", "surface-bright": "#fef8f4", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffb59c", "primary-container": "#bf542c" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "touch-min": "3rem", "voice-touch-min": "4.5rem", "space-2xl": "3rem", "gutter-mobile": "0.75rem", "gutter-tablet": "1.25rem", "margin-mobile": "1.25rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "card-padding": "1.25rem", "margin-tablet": "2rem", "space-sm": "0.5rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["17px", { lineHeight: "26px", fontWeight: "400" }], "body-md": ["15px", { lineHeight: "22px", fontWeight: "400" }], "headline-lg-mobile": ["22px", { lineHeight: "28px", fontWeight: "700" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }], "headline-xl-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "800" }], "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "500" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-lg": ["15px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "700" }], "headline-md": ["20px", { lineHeight: "26px", fontWeight: "700" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-xl": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "800" }] } } } };</script><meta content="mobile_tab" name="shell-type"><style id="craftbridge-pulse-style">
+        @keyframes craftbridge-blink-pulse {
+          0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(197, 86, 44, 0.7), 0 8px 20px -3px rgba(44, 24, 16, 0.2);
+          }
+          50% {
+            opacity: 0.90;
+            transform: scale(1.02);
+            box-shadow: 0 0 24px 8px rgba(197, 86, 44, 0.48), 0 12px 24px -4px rgba(44, 24, 16, 0.25);
+          }
+        }
+      </style></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-[884px] antialiased selection:bg-secondary-container" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_2px_8px_rgba(44,24,16,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Craftora" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UbyH2Lotvrv5iAlG0nRhgSTXmR8ROaYMKy-NgFQDrnQKyhtvujEqX8QMeEqxK2g2hI6_aJKK6Q0ryN9EJ9X1wq2F6I8Xvo4oeBJd0YNSv3gAsBhsUMWfomPunCqtz-K1pCON537FY4ARNUpvGnt6ArYsnEIdlogodOw7-QY34Uqko-LnI8Cl-8XVAP-zbTgQFs1L8v3lnMgpeDcvS61Ef8o8DfAQ7ZtS50RbVqiMPuWbdIXDnQlvIRKg"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-primary tracking-wider uppercase leading-none">Craftora</span><h1 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Artisan Hub</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Switch role or view notifications" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[24px]">swap_horiz</span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Lakshmi - Master Artisan" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/20" src="https://lh3.googleusercontent.com/aida/AEtjO1VywlJ2F3ne38y2hMcMFKBv2z_7wuN1-mQf5APRw0gIDVl9xqxsvZtvesT98BQOlTRoIYZLj49U-Cnqo0b_6CmAVVspE4N-ozOUegNbYUbBQXoAWy6tmxsj7HGlVhYyzn26Z06CzuGll9-L5QTXCFTBwQcI3h0q2EV81iz3CPI0faFRey3EmffE_KPXhUDGdZo41y5Du4DYjn-onvYj5LIhHWI4-p59AVzwPaFINLJvf3qOUzd_ZANWNg"></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 px-margin-mobile bg-surface"><div class="flex flex-col w-full">
+<div class="flex flex-col gap-space-lg pb-space-2xl">
+<!-- Top Context & Live Counter -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">handshake</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Artisan Hub • Flexible Earnings</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-extrabold tracking-tight">Flex Work &amp; Community Gigs</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Monetize your craft hours between workshop firings. Set your skills, rates, and get matched with cooperative batches and local guild projects.
+      </p>
+<!-- Active Gig Matches Nearby Pill -->
+<div class="mt-space-xs flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">14 Active Gig Matches in your cluster</span>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-1 rounded-full font-bold">Fast Fill</span>
+</div>
+</div>
+<!-- Voice Sahayak Prompt -->
+<div class="p-space-md rounded-2xl bg-secondary-container text-on-secondary-container shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">record_voice_over</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-secondary-fixed">Voice Sahayak Available</span>
+<span class="font-body-sm text-body-sm text-on-secondary-container">Speak your preferences in Kannada or Hindi</span>
+</div>
+</div>
+<button aria-label="Listen or speak instructions" class="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<!-- Section 1: Core Skills Selection -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">1. Select Your Core Skills</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tap to activate crafts you are open to doing this week</p>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-bold" id="skill-count">3 Selected</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1" id="skills-container">
+<!-- Selected Items -->
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="true" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span class>Homemade Crafts</span>
+</button>
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="true" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span class>Pottery &amp; Kiln Firing</span>
+</button>
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="true" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span class>Handloom &amp; Sewing</span>
+</button>
+<!-- Unselected Items -->
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-60">add</span>
+<span class>Embroidery &amp; Zari</span>
+</button>
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-60">add</span>
+<span class>Natural Clay Sculpting</span>
+</button>
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-60">add</span>
+<span class>Gardening &amp; Herb Dyeing</span>
+</button>
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-60">add</span>
+<span class>Wood Carving</span>
+</button>
+<button class="skill-tag flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all active:scale-95" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-60">add</span>
+<span class>Packaging &amp; Dispatch</span>
+</button>
+</div>
+<!-- Add Skill Affordance -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 min-h-[48px] px-4 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 active:scale-98 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class>+ Add Custom Skill</span>
+</button>
+<button class="min-h-[48px] px-3.5 rounded-xl bg-surface-container-high text-primary font-label-md text-label-md flex items-center gap-1.5 active:scale-98 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+<span class>Speak Skills</span>
+</button>
+</div>
+</div>
+<!-- Section 2: Hourly Fair-Trade Rate Benchmark -->
+<div class="p-space-card-padding rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">verified_user</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">2. Hourly Fair-Trade Rate</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Set your transparent rate. We protect local artisans from wage undercutting.</p>
+</div>
+<!-- Fair wage banner -->
+<div class="p-space-sm rounded-xl bg-tertiary-fixed/30 text-on-tertiary-fixed-variant flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary shrink-0 mt-0.5">price_check</span>
+<span class="font-body-sm text-body-sm leading-snug"><strong>Craftora Fair Benchmark:</strong> ₹250/hr recommended floor for verified master guild work.</span>
+</div>
+<!-- Interactive Stepper -->
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
+<button aria-label="Decrease rate by 20 rupees" class="w-12 h-12 min-h-[48px] min-w-[48px] rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm active:scale-90 transition-transform" id="rate-decrease" type="button">
+<span class="material-symbols-outlined text-[22px]">remove</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-headline-xl-mobile text-headline-xl-mobile font-extrabold text-primary" id="hourly-display">₹320</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">per labor hour</span>
+</div>
+<button aria-label="Increase rate by 20 rupees" class="w-12 h-12 min-h-[48px] min-w-[48px] rounded-xl bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm active:scale-90 transition-transform" id="rate-increase" type="button">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</button>
+</div>
+<!-- Projected Weekly Earnings Pill -->
+<div class="p-space-sm rounded-xl bg-secondary-fixed/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm text-on-secondary-fixed-variant">Est. Weekly Potential:</span>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-secondary-fixed" id="weekly-estimate">₹6,400 / wk</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-center -mt-2">Calculated at flexible 20 hrs commitment</span>
+</div>
+<!-- Section 3: Availability & Radius -->
+<div class="p-space-card-padding rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3. Availability &amp; Preferred Shifts</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Choose when you can take on outside assignments</p>
+</div>
+<!-- Days of Week Chips -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wide font-bold">Days Free</span>
+<div class="grid grid-cols-7 gap-1.5">
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm transition-all" data-active="true" type="button">
+<span class>M</span>
+</button>
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm transition-all" data-active="true" type="button">
+<span class>T</span>
+</button>
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm transition-all" data-active="true" type="button">
+<span class>W</span>
+</button>
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm transition-all" data-active="true" type="button">
+<span class>T</span>
+</button>
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-bold shadow-sm transition-all" data-active="false" type="button">
+<span class>F</span>
+</button>
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-bold shadow-sm transition-all" data-active="false" type="button">
+<span class>S</span>
+</button>
+<button class="day-chip min-h-[44px] flex flex-col items-center justify-center rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-bold shadow-sm transition-all" data-active="false" type="button">
+<span class>S</span>
+</button>
+</div>
+</div>
+<!-- Time Commitment Chips -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wide font-bold">Shift Preferences</span>
+<div class="flex flex-col gap-2">
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low cursor-pointer active:scale-98 transition-transform">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">wb_sunny</span>
+<span class="font-body-md text-body-md text-on-surface">Morning (8 AM - 12 PM)</span>
+</div>
+<input class="w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-3 rounded-xl bg-primary-fixed/30 cursor-pointer active:scale-98 transition-transform">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">wb_twilight</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Afternoon (1 PM - 5 PM)</span>
+</div>
+<input checked class="w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-3 rounded-xl bg-primary-fixed/30 cursor-pointer active:scale-98 transition-transform">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">all_inclusive</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Flexible / Batch-based Output</span>
+</div>
+<input checked class="w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox">
+</label>
+</div>
+</div>
+<!-- Travel Radius Card -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">distance</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Travel Radius</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Within 10 km (Athani &amp; Hub)</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-bold px-3 py-1.5 rounded-lg bg-surface-container active:scale-95 transition-transform" type="button">
+          Change
+        </button>
+</div>
+</div>
+<!-- Section 4: Featured Instant Gigs Nearby -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">4. Instant Matching Gigs Nearby</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immediate orders waiting for artisan availability</p>
+</div>
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+</div>
+<!-- Gig Card 1 -->
+<div class="p-space-card-padding rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-space-sm cursor-pointer hover:bg-surface-container-low transition-all border border-transparent hover:border-primary/20" id="gig-card-diya" role="button" tabindex="0" aria-label="Apply for 40 Diwali Clay Diya Edge-carving gig"><div class="flex items-start justify-between gap-2"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold">Urgent Dispatch</span><span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified</span> 96% Match</span></div><h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">40 Diwali Clay Diya Edge-carving</h4><span class="font-body-sm text-body-sm text-on-surface-variant">Ramanagara Potter Collective • 3.2 km away</span></div><div class="text-right shrink-0"><span class="font-headline-sm text-headline-sm font-extrabold text-primary">₹350</span><span class="font-label-sm text-label-sm text-on-surface-variant block">/ hour</span></div></div><div class="flex items-center justify-between pt-1 font-body-sm text-body-sm text-on-surface-variant border-t border-surface-container-high/60"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px] text-secondary">schedule</span><span class>2 days batch work</span></div><div class="flex items-center gap-2"><div class="flex items-center gap-1 text-tertiary font-semibold"><span class="material-symbols-outlined text-[17px]">lock</span><span class>Escrow</span></div><button type="button" id="open-diya-modal-btn" class="font-label-sm text-label-sm bg-primary text-on-primary font-bold px-3 py-1 rounded-full shadow-sm active:scale-95 transition-transform flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">touch_app</span>Apply</button></div></div></div>
+<!-- Gig Card 2 -->
+<div class="p-space-card-padding rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-space-sm cursor-pointer hover:bg-surface-container-low transition-all border border-transparent hover:border-primary/20" id="gig-card-diya" role="button" tabindex="0" aria-label="Apply for 40 Diwali Clay Diya Edge-carving gig"><div class="flex items-start justify-between gap-2"><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-bold">Urgent Dispatch</span><span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified</span> 96% Match</span></div><h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">40 Diwali Clay Diya Edge-carving</h4><span class="font-body-sm text-body-sm text-on-surface-variant">Ramanagara Potter Collective • 3.2 km away</span></div><div class="text-right shrink-0"><span class="font-headline-sm text-headline-sm font-extrabold text-primary">₹350</span><span class="font-label-sm text-label-sm text-on-surface-variant block">/ hour</span></div></div><div class="flex items-center justify-between pt-1 font-body-sm text-body-sm text-on-surface-variant border-t border-surface-container-high/60"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[17px] text-secondary">schedule</span><span class>2 days batch work</span></div><div class="flex items-center gap-2"><div class="flex items-center gap-1 text-tertiary font-semibold"><span class="material-symbols-outlined text-[17px]">lock</span><span class>Escrow</span></div><button type="button" id="open-diya-modal-btn" class="font-label-sm text-label-sm bg-primary text-on-primary font-bold px-3 py-1 rounded-full shadow-sm active:scale-95 transition-transform flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">touch_app</span>Apply</button></div></div></div>
+</div>
+<!-- Trust, Escrow & Voice Rules Banner -->
+<div class="p-space-md rounded-2xl bg-surface-container flex flex-col gap-space-sm">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-[24px] shrink-0">health_and_safety</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Craftora Guaranteed Payout</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Same-day direct bank transfer via UPI upon craft inspection. 100% fair trade with zero hidden commissions.</p>
+</div>
+</div>
+<button class="w-full min-h-[44px] px-3 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-98 transition-transform" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">volume_up</span>
+<span class>Listen to Gig Rules in Kannada / Hindi</span>
+</button>
+</div>
+<!-- Call to Actions -->
+<div class="flex flex-col gap-3 pt-space-xs">
+<!-- Pulsing Glow Animation Container -->
+<div class="relative w-full flex justify-center">
+<button class="w-full min-h-[58px] rounded-2xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-xl active:scale-95 transition-transform" id="go-live-btn" style="animation: craftbridge-blink-pulse 1.8s infinite ease-in-out;" type="button">
+<span class="material-symbols-outlined text-[24px]">sensors</span>
+<span class>Find Gigs Now &amp; Go Live</span>
+</button>
+</div>
+<button class="w-full min-h-[50px] rounded-xl bg-transparent text-secondary font-label-lg text-label-lg flex items-center justify-center hover:bg-surface-container active:scale-98 transition-all" type="button">
+        Save &amp; Set Availability Later
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Add dynamic keyframes directly for strict pulsate effect
+  (function() {
+    const styleId = 'craftbridge-pulse-style';
+    if (!document.getElementById(styleId)) {
+      const styleEl = document.createElement('style');
+      styleEl.id = styleId;
+      styleEl.innerHTML = `
+        @keyframes craftbridge-blink-pulse {
+          0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(197, 86, 44, 0.7), 0 8px 20px -3px rgba(44, 24, 16, 0.2);
+          }
+          50% {
+            opacity: 0.90;
+            transform: scale(1.02);
+            box-shadow: 0 0 24px 8px rgba(197, 86, 44, 0.48), 0 12px 24px -4px rgba(44, 24, 16, 0.25);
+          }
+        }
+      `;
+      document.head.appendChild(styleEl);
+    }
+
+    // Interactive Rate Stepper
+    let currentRate = 320;
+    const rateDisplay = document.getElementById('hourly-display');
+    const weeklyEstimate = document.getElementById('weekly-estimate');
+    const btnDec = document.getElementById('rate-decrease');
+    const btnInc = document.getElementById('rate-increase');
+
+    function updateRate(newRate) {
+      if (newRate < 150) return;
+      currentRate = newRate;
+      if (rateDisplay) rateDisplay.textContent = '₹' + currentRate;
+      if (weeklyEstimate) {
+        const weekly = currentRate * 20;
+        weeklyEstimate.textContent = 'Est. ₹' + weekly.toLocaleString('en-IN') + ' / wk';
+      }
+    }
+
+    if (btnDec) {
+      btnDec.addEventListener('click', () => updateRate(currentRate - 20));
+    }
+    if (btnInc) {
+      btnInc.addEventListener('click', () => updateRate(currentRate + 20));
+    }
+
+    // Toggle skills interactive
+    const skillTags = document.querySelectorAll('.skill-tag');
+    const countTag = document.getElementById('skill-count');
+
+    function refreshSkillCount() {
+      const selected = document.querySelectorAll('.skill-tag[data-selected="true"]').length;
+      if (countTag) countTag.textContent = selected + ' Selected';
+    }
+
+    skillTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const isSelected = tag.getAttribute('data-selected') === 'true';
+        if (isSelected) {
+          tag.setAttribute('data-selected', 'false');
+          tag.classList.remove('bg-primary', 'text-on-primary');
+          tag.classList.add('bg-surface-container', 'text-on-surface');
+          const icon = tag.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'add';
+            icon.classList.add('opacity-60');
+          }
+        } else {
+          tag.setAttribute('data-selected', 'true');
+          tag.classList.remove('bg-surface-container', 'text-on-surface');
+          tag.classList.add('bg-primary', 'text-on-primary');
+          const icon = tag.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'check';
+            icon.classList.remove('opacity-60');
+          }
+        }
+        refreshSkillCount();
+      });
+    });
+
+    // Toggle day chips
+    const dayChips = document.querySelectorAll('.day-chip');
+    dayChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const isActive = chip.getAttribute('data-active') === 'true';
+        if (isActive) {
+          chip.setAttribute('data-active', 'false');
+          chip.classList.remove('bg-primary', 'text-on-primary');
+          chip.classList.add('bg-surface-container', 'text-on-surface');
+        } else {
+          chip.setAttribute('data-active', 'true');
+          chip.classList.remove('bg-surface-container', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+        }
+      });
+    });
+
+    // Go live button ripple feedback
+    const goLiveBtn = document.getElementById('go-live-btn');
+    if (goLiveBtn) {
+      goLiveBtn.addEventListener('click', () => {
+        const originalText = goLiveBtn.innerHTML;
+        goLiveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[24px]">progress_activity</span> Broadcasting availability...';
+        setTimeout(() => {
+          goLiveBtn.innerHTML = '<span class="material-symbols-outlined text-[24px]">check_circle</span> Live &amp; Matchable!';
+          goLiveBtn.classList.remove('bg-primary');
+          goLiveBtn.classList.add('bg-tertiary');
+        }, 1200);
+      });
+    }
+  })();
+</script><div id="gig-modal-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-all duration-300"><div id="gig-modal-sheet" class="w-full max-w-lg bg-surface rounded-t-3xl sm:rounded-3xl max-h-[795px] overflow-y-auto shadow-2xl flex flex-col transform transition-transform duration-300 translate-y-full" data-stitch-vh="max-h-[795px]===max-h-[90vh]"><div class="sticky top-0 bg-surface/95 backdrop-blur-md px-5 pt-4 pb-3 border-b border-surface-container-high z-10 flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-xl bg-primary-fixed/40 text-primary flex items-center justify-center font-bold"><span class="material-symbols-outlined text-[24px]">palette</span></div><div><div class="flex items-center gap-1.5"><span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Gig Application</span><span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.2 rounded-full font-bold flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">verified</span> Verified Guild</span></div><h3 class="font-headline-sm text-headline-sm text-on-surface font-extrabold">40 Diwali Clay Diya Carving</h3></div></div><button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant active:scale-90 transition-transform"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="p-5 flex flex-col gap-4 text-left"><div class="flex items-center justify-between p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm border border-surface-container-high/60"><div><span class="font-label-sm text-label-sm text-on-surface-variant block">Cooperative Guild</span><span class="font-label-lg text-label-lg font-bold text-on-surface">Ramanagara Potter Collective</span><span class="font-body-sm text-body-sm text-secondary flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-[15px]">location_on</span> 3.2 km away • Athani Hub</span></div><div class="text-right"><span class="font-label-sm text-label-sm text-on-surface-variant block">Est. Total Payout</span><span class="font-headline-sm text-headline-sm font-extrabold text-primary">₹2,800</span><span class="font-label-sm text-label-sm text-on-surface-variant block">₹350/hr × 8 hrs</span></div></div><div class="flex flex-col gap-2 rounded-2xl bg-surface-container-low p-3.5"><h4 class="font-label-md text-label-md font-bold text-on-surface flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">assignment</span> Assignment Brief</h4><ul class="flex flex-col gap-1.5 text-body-sm text-on-surface-variant font-body-sm"><li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">schedule</span><span class><strong>Timeframe:</strong> 2 Days Batch (Oct 24 - Oct 25) • Flexible Afternoon shift</span></li><li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">draw</span><span class><strong>Deliverable:</strong> 40 hand-carved edge rim motifs on leather-hard terracotta diyas</span></li><li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">inventory</span><span class><strong>Materials &amp; Tools:</strong> Clay diyas provided on-site or home drop-off available</span></li></ul></div><div class="p-3.5 rounded-2xl bg-tertiary-fixed/30 text-on-tertiary-fixed-variant flex flex-col gap-1.5 border border-tertiary/20"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[20px]">verified_user</span><span class="font-label-md text-label-md font-bold text-tertiary">100% Escrow Secured Guarantee</span></div><p class="font-body-sm text-body-sm leading-snug">₹2,800 is already deposited into Craftora Escrow by the guild. Funds are directly released to your verified UPI immediately upon batch quality check. 0% platform deductions.</p></div><div class="flex flex-col gap-2"><span class="font-label-md text-label-md font-bold text-on-surface">Select Work Location</span><div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><label class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-lowest border border-primary/40 cursor-pointer shadow-sm"><input type="radio" name="work-location" value="kiln" checked class="accent-primary mt-1 w-4 h-4"><div><span class="font-label-md text-label-md font-bold text-on-surface block">Co-op Kiln Studio</span><span class="font-body-sm text-body-sm text-on-surface-variant block">Ramanagara Hub (3.2 km)</span></div></label><label class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-lowest border border-surface-container-high cursor-pointer shadow-sm"><input type="radio" name="work-location" value="home" class="accent-primary mt-1 w-4 h-4"><div><span class="font-label-md text-label-md font-bold text-on-surface block">Home Delivery</span><span class="font-body-sm text-body-sm text-on-surface-variant block">Batch drop-off (+₹100 transit)</span></div></label></div></div><div class="flex flex-col gap-2"><span class="font-label-md text-label-md font-bold text-on-surface">Voice Note for Guild Master (Optional)</span><div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-2"><div class="flex items-center justify-between"><button type="button" id="record-voice-btn" class="px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm font-bold flex items-center gap-1.5 active:scale-95 transition-transform"><span class="material-symbols-outlined text-[16px]">mic</span><span class>Record Kannada / Hindi Note</span></button><span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">check_circle</span> Ready</span></div><div class="p-2.5 rounded-lg bg-surface-container-lowest border border-surface-container flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">graphic_eq</span><span class="font-body-sm text-body-sm text-on-surface-variant italic truncate">Voice note: &#34;I have 5 years experience carving temple diyas&#34;</span></div></div></div><div class="flex items-center justify-between p-3 rounded-xl bg-secondary-fixed/30 text-on-secondary-fixed"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-secondary">account_balance</span><div class="flex flex-col"><span class="font-label-sm text-label-sm font-bold">Payout Recipient</span><span class="font-body-sm text-body-sm">Lakshmi M. • UPI: lakshmi@oksbi</span></div></div><span class="font-label-sm text-label-sm bg-surface-container-lowest text-tertiary font-bold px-2 py-0.5 rounded-md">Verified</span></div><div class="flex flex-col gap-2 pt-2"><div id="gig-accepted-banner" class="hidden p-3.5 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex flex-col gap-2 border border-tertiary/20 animate-fadeIn"><div class="flex items-start gap-2"><span class="material-symbols-outlined text-[22px] text-on-tertiary-fixed shrink-0">task_alt</span><div class="flex flex-col"><span class="font-label-md text-label-md font-bold">✓ Gig Added to Artisan Home Schedule &amp; Orders</span><span class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">Shift locked: 1:00 PM – 5:00 PM (Oct 24-25) • Escrow ₹2,800 reserved</span></div></div><a href="#" data-path="artisan-hub" class="w-full min-h-[44px] rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all"><span class="material-symbols-outlined text-[18px]">cottage</span>Open Artisan Home Dashboard →</a></div><button type="button" id="confirm-gig-btn" class="w-full min-h-[52px] rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-lg active:scale-98 transition-transform"><span class="material-symbols-outlined text-[22px]">lock_open</span><span class>Confirm &amp; Accept Gig (Lock ₹2,800)</span></button><button type="button" id="cancel-modal-btn" class="w-full min-h-[44px] rounded-xl bg-transparent text-secondary font-label-md text-label-md flex items-center justify-center hover:bg-surface-container active:scale-98 transition-all">Decline / Close</button></div></div></div></div><div id="gig-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 transition-all duration-300 opacity-0 pointer-events-none max-w-sm w-[90%]"><div class="flex items-start gap-2.5 w-full"><span class="material-symbols-outlined text-tertiary-fixed text-[24px] shrink-0 mt-0.5">check_circle</span><div class="flex flex-col flex-1"><div class="flex items-center justify-between"><span class="font-label-md text-label-md font-bold text-inverse-on-surface">Gig Accepted!</span><span class="font-label-sm text-label-sm bg-tertiary-fixed/30 text-tertiary-fixed px-2 py-0.5 rounded-full font-bold">Synced to Home</span></div><span class="font-body-sm text-body-sm opacity-90 text-inverse-on-surface mt-0.5">Added to your active orders &amp; schedule.</span><a href="#" data-path="artisan-hub" id="toast-view-home-btn" class="mt-2 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm font-bold shadow-sm active:scale-95 transition-transform w-full"><span class="material-symbols-outlined text-[16px]">cottage</span>View in Artisan Home Schedule →</a></div></div></div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(44,24,16,0.06)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-between h-20 px-space-xs relative max-w-lg mx-auto"><a class="flex-1 min-h-[48px] flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="artisan-hub" href="#"><span class="material-symbols-outlined text-[22px]">cottage</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex-1 min-h-[48px] flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="artisan-products" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">Products</span></a><div class="flex-1 flex justify-center -mt-6"><a aria-label="Voice and Camera Craft Cataloging" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_8px_16px_rgba(159,60,22,0.35)] active:scale-95 transition-transform" data-path="add-product" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[28px]">mic</span><span class="material-symbols-outlined text-[13px] absolute -bottom-1 -right-1 bg-tertiary text-on-tertiary rounded-full p-0.5">photo_camera</span></div></a></div><a class="flex-1 min-h-[48px] flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="artisan-business" href="#"><span class="material-symbols-outlined text-[22px]">analytics</span><span class="font-label-sm text-label-sm mt-0.5">Business</span></a><a class="flex-1 min-h-[48px] flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="ai-assistant" href="#"><span class="material-symbols-outlined text-[22px]">forum</span><span class="font-label-sm text-label-sm mt-0.5">AI Sahayak</span></a></div></nav>
+
+<script class>(function() { const modalOverlay = document.getElementById('gig-modal-overlay'); const modalSheet = document.getElementById('gig-modal-sheet'); const openCard = document.getElementById('gig-card-diya'); const openBtn = document.getElementById('open-diya-modal-btn'); const closeBtn = document.getElementById('close-modal-btn'); const cancelBtn = document.getElementById('cancel-modal-btn'); const confirmBtn = document.getElementById('confirm-gig-btn'); const toast = document.getElementById('gig-toast'); function openModal() { if (!modalOverlay || !modalSheet) return; modalOverlay.classList.remove('hidden'); modalOverlay.classList.add('flex'); setTimeout(() => { modalSheet.classList.remove('translate-y-full'); modalSheet.classList.add('translate-y-0'); }, 10); } function closeModal() { if (!modalOverlay || !modalSheet) return; modalSheet.classList.remove('translate-y-0'); modalSheet.classList.add('translate-y-full'); setTimeout(() => { modalOverlay.classList.remove('flex'); modalOverlay.classList.add('hidden'); }, 250); } function showToast() { if (!toast) return; toast.classList.remove('opacity-0', 'pointer-events-none'); toast.classList.add('opacity-100'); setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('opacity-0', 'pointer-events-none'); }, 3500); } if (openCard) { openCard.addEventListener('click', (e) => { openModal(); }); } if (openBtn) { openBtn.addEventListener('click', (e) => { e.stopPropagation(); openModal(); }); } if (closeBtn) closeBtn.addEventListener('click', closeModal); if (cancelBtn) cancelBtn.addEventListener('click', closeModal); if (modalOverlay) { modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); }); } if (confirmBtn) { confirmBtn.addEventListener('click', () => { closeModal(); setTimeout(showToast, 300); }); } })();</script></body></html>

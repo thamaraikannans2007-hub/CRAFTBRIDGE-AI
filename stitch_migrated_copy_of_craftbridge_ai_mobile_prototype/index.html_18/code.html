@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fef8f4;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-container": "#fed8ca", "on-secondary": "#ffffff", "primary-fixed-dim": "#ffb59c", "on-tertiary-fixed": "#002112", "tertiary": "#37654c", "on-tertiary-fixed-variant": "#214f38", "inverse-primary": "#ffb59c", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "outline-variant": "#dec0b7", "surface-tint": "#a23e18", "surface-container-high": "#ede7e3", "primary-container": "#bf542c", "error-container": "#ffdad6", "on-primary": "#ffffff", "on-secondary-fixed-variant": "#5a4137", "primary": "#9f3c16", "tertiary-fixed": "#bceece", "on-error-container": "#93000a", "surface-container-low": "#f8f2ee", "surface-variant": "#e7e1dd", "inverse-on-surface": "#f6f0ec", "surface-container-highest": "#e7e1dd", "secondary-fixed": "#ffdbce", "on-secondary-fixed": "#2a170f", "primary-fixed": "#ffdbcf", "tertiary-container": "#507e64", "on-error": "#ffffff", "on-background": "#1d1b19", "secondary": "#74584e", "background": "#fef8f4", "on-primary-fixed-variant": "#822801", "error": "#ba1a1a", "secondary-fixed-dim": "#e3bfb2", "surface-dim": "#dfd9d5", "tertiary-fixed-dim": "#a0d2b3", "on-tertiary-container": "#f6fff6", "inverse-surface": "#32302e", "on-surface": "#1d1b19", "on-primary-container": "#fffbff", "surface-bright": "#fef8f4", "outline": "#8a726a", "on-primary-fixed": "#390c00", "surface-container": "#f3ede9", "on-surface-variant": "#57423b", "surface": "#fef8f4", "on-secondary-container": "#795c52" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "touch-min": "3rem", "card-padding": "1.25rem", "gutter-tablet": "1.25rem", "space-lg": "1.5rem", "margin-tablet": "2rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "voice-touch-min": "4.5rem", "space-xl": "2rem", "space-2xl": "3rem", "space-sm": "0.5rem", "margin-mobile": "1.25rem", "space-md": "1rem" }, "fontFamily": { "body-sm": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }] } } } };</script><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-[884px] selection:bg-secondary-container" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(44,24,16,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go Back" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Craftora Logo" class="h-7 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDUqcjQNq6lV2BgpKO8edeFmpzm3VcvyfPF-LQAexs-KSZ9ZnlgFAVVtQ0bMfI0PK2qSYrS0H74ByK9SW_uXs3qSTUXPntDASuKTFKilm26pMi38jKDr8HwXxeu-g6xKx78dkhbf5ADf9JJoMhY7yM4odB5NeFJTESxnjp6RYiqt4wPBoqUrtzTTxUQVfEgFqQaCwJcG0ruX03EGe6Ik_jlc6CCvGrQc5frdfrdZgXIzalRh0A"><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate ml-space-xs">Craft Story Detail</h1></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Share" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Audio Story & Voice Translate Bar -->
+<div class="px-margin-mobile pt-space-sm pb-space-xs">
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<button aria-label="Listen to artisan audio story in Kannada or English" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-transform" id="voiceListenBtn">
+<span class="material-symbols-outlined text-[20px]" id="audioIcon">volume_up</span>
+</button>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Voice Craft Story</p>
+<p class="font-body-sm text-body-sm text-on-surface truncate" id="voiceStatus">Listen to Ravi&#39;s craft narration</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm shrink-0">
+        Kannada • Eng
+      </span>
+</div>
+</div>
+<!-- Master Artisan Profile Card -->
+<div class="px-margin-mobile py-space-sm">
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Decorative clay-pot arc pattern background -->
+<div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-secondary-container/30 pointer-events-none blur-xl"></div>
+<div class="flex items-start gap-space-md relative z-10">
+<!-- Artisan Portrait -->
+<div class="relative shrink-0">
+<img class="w-20 h-20 rounded-xl object-cover shadow-sm" data-alt="Warm intimate environmental portrait of artisan Ravi Kumar in his rustic workshop in Athani Karnataka. He wears a modest handspun kurta, smiling warmly with weathered hands resting on an authentic hand-carved wooden cobbler bench with leathercraft tools and soft sunlight pouring from an old window. Terracotta and earth tones." src="https://lh3.googleusercontent.com/aida/ALJJyrBdFSgZgzcHhZZMIiw_3WE2lzEqmdUXa8h2ysGPq027rJ3X80YCCpqKfzHiphqTbLS59EZwiV80ekuZUUm9TGVpfyLtZ9lwY-vtR50_2nbJyeMPhva1HW-a6mihnKIUwZpqvmdihyupA1MG-n_-7vFeDHU-UsOrpz5vCr8eWTLBBqgl9H3HCGVcyyxiz_t0oXmhuFnVlKyEH9SGH6LHHfCr65924tpECjv6SZroLvTd6zxOIZk">
+<div class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm" title="Verified Master Artisan">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</div>
+</div>
+<!-- Header Info -->
+<div class="flex-1 min-w-0">
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm mb-1">
+<span class="material-symbols-outlined text-[12px]">workspace_premium</span>
+<span class>Master Artisan</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">Ravi Kumar</h2>
+<p class="font-body-sm text-body-sm text-secondary font-medium truncate">Traditional Leather Footwear Master</p>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+<span class="font-body-sm text-body-sm truncate">Athani, Belagavi, Karnataka</span>
+</div>
+</div>
+</div>
+<!-- Trust Badges & Metrics Strip -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-md pt-space-sm bg-surface-container-lowest/80 rounded-lg p-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-bold">4.9 ★ <span class="font-body-sm text-on-surface-variant font-normal">(142)</span></div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Buyer Satisfaction</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[20px] shrink-0">verified_user</span>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface font-bold truncate">GI Tagged</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Certified Craftsperson</div>
+</div>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="grid grid-cols-2 gap-space-sm mt-space-md">
+<a class="h-[52px] px-3 bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all text-center" href="https://wa.me/?text=Hello%20Ravi%20ji,%20I%20saw%20your%20handcrafted%20leather%20craft%20on%20Craftora">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="truncate">Contact Artisan</span>
+</a>
+<button class="h-[52px] px-3 bg-surface-container-lowest text-on-surface rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all text-center" onclick="document.getElementById(&#39;bulkModal&#39;).classList.remove(&#39;hidden&#39;)">
+<span class="material-symbols-outlined text-[20px] text-secondary">inventory_2</span>
+<span class="truncate">Custom Bulk Order</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Key Metrics Bento Grid -->
+<div class="px-margin-mobile py-space-xs">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-space-xs">Artisan Workshop Metrics</h3>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Legacy</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">12+ Years</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Direct Cobbling Experience</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary mb-1">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed">Community</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">8 Women</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Trained Village Craftswomen</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-primary mb-1">
+<span class="material-symbols-outlined text-[20px]">handyman</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container">Output</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">80 Pairs / mo</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pure Hand-braided Capacity</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Speed</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">3–4 Days</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Average Workshop Dispatch</div>
+</div>
+</div>
+</div>
+<!-- Warm Heritage Story Card -->
+<div class="px-margin-mobile py-space-sm">
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ravi&#39;s Heritage &amp; Craft Journey</h3>
+<p class="font-label-sm text-label-sm text-primary">3 Generations of Natural Tanned Leathercraft</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Carrying forward a three-generation legacy of genuine Kolhapuri leather crafting in rural Karnataka. Every pair is cut by hand from ethically sourced, chemical-free vegetable-tanned leather, hand-braided, and hammered on polished stone blocks.
+      </p>
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-lowest/90 shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[22px] shrink-0 mt-0.5">spa</span>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold text-tertiary">Eco-Conscious Promise:</strong> Scented with natural babool bark extracts, stitched with cotton and silk chords, ensuring 100% biodegradable artisan footwear.
+        </p>
+</div>
+<!-- Workshop Snapshot Mosaic -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-md">
+<img class="w-full h-28 rounded-lg object-cover shadow-sm" data-alt="Close-up photograph of artisan hands hand-stitching vegetable tanned leather Kolhapuri mojari with braided threads on a rustic wooden bench. Warm atmospheric workshop setting with terracotta tools." src="https://lh3.googleusercontent.com/aida/ALJJyrD3lEWwqTfOPfsMNs0WqttWfgm3m3oEJ8lR36uYrknpFNfjYE8tYPjZKKKLiqR8f4GvZ48OoHPeF-ih5dNfkf_rW5Yce1_iWWLbFy5ZpNL8Hjq7fZ4VVC-_AECXu645g1fdIeUmqU35NqsvyuGBOifNB2WBkSVeTQqwEDtOS2dgpVSzskiAc0cQR32CPjs47GANcQmkuOls3Oe5i_wX1DFo6UswQp7EMXBqa-HcXNX9z2Bm_w">
+<img class="w-full h-28 rounded-lg object-cover shadow-sm" data-alt="Detailed shot of genuine Kolhapuri slippers lying beside traditional cobbler tools, awls, thread spools, and natural tree bark tan in an artisan studio in Karnataka." src="https://lh3.googleusercontent.com/aida/ALJJyrB6Jidq9Y3O1cEsff1cCsc7_tZOvtlES-YEAWlX5kRlncl2vNbC4WklMN0GhxT9WHgpo6Qk-pDWkJSOf7AupSlC2F3O41CVAC6cExPpZtQgWJ2Bl-r48zV9P4ui2aXFt8XThKTca57GSGf05bkFN6SRcFf5kYsrvw2mc1-FOdlJqBoSmzmQ5Xsz_qRtmaZnwf2yxcYHXjeaozvPPP3xcVa_xy8ZLPxVd3NcmGMpFNZ_xU9q9h8">
+</div>
+</div>
+</div>
+<!-- Handcrafted Catalog Section -->
+<div class="px-margin-mobile pt-space-sm pb-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Handcrafted Catalog</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 Exclusive Creations Available</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+        Ready to Dispatch
+      </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Product 1: Featured Mojari matching User Reference -->
+<div class="bg-surface-container-low rounded-xl p-space-sm shadow-sm flex flex-col justify-between relative group">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden mb-space-xs bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Macro close-up photograph of genuine handcrafted traditional Kolhapuri Mojari leather sandals with intricate colorful thread embroidery, brass metallic sequins, toe-ring loop, and soft vegetable tanned leather sole resting on rustic weathered timber workshop table. Warm natural sunlight." src="https://lh3.googleusercontent.com/aida/ALJJyrCPPAU3nJc5z0qqA0ITkM4ynDts4BfCntRkkmxicMLByDVTrU_TGgNHelypj9elzHR7Hi6a7wqL1wrOdSZM8yVDDcA6mvMqTn1tYbYAphQqcqvDbi4QotJYI5amX7ZFL860krqNN3RpEy3uTITbyk0prK5GpC0qIsID3_JVylINzVHR0qWvd5QRQzbgZGU0YFC_DzJ61T-bCPwRvdL0a3WC86r0HPNpaKIizaIcjiO_zDWuVQ">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm shadow-sm">
+            Featured
+          </span>
+<button aria-label="Favorite product" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Traditional Mojari</h4>
+<p class="font-body-sm text-body-sm text-secondary truncate">Braided Toe-ring Slip-on</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹1,299</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-through">₹1,800</span>
+</div>
+</div>
+<button class="w-full mt-2 py-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-lg flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm" onclick="addToOrder(&#39;Traditional Mojari&#39;, &#39;1299&#39;)">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span class>Order</span>
+</button>
+</div>
+<!-- Product 2: Hand-stitched Tan Slip-ons -->
+<div class="bg-surface-container-low rounded-xl p-space-sm shadow-sm flex flex-col justify-between relative group">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden mb-space-xs bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Studio photograph of authentic hand-stitched tan leather slip-on loafers created with traditional Indian tanning technique, clean minimalist edge finish and cushioned natural sole on warm beige handmade paper background." src="https://lh3.googleusercontent.com/aida/ALJJyrB0yIT7U16qZqUrR42heDb_ryO16eJfCPGHb-5Xb057kS3Zwpa05auqbDvuTqKqvb2C4du57xfJxL5M68vlGJOi7dL3Hk2tkIZ0Ly3tLPqBMIdB2-EvWwemLVpeXKsNOjOB9yHDmjIASg8pvGeUPJos0MZR6e9C1o7DoVnBm7y9uhXaZB7amvLXbm4aI0hivn91MVzRSRD1NSU86y6z9MaE2lbdwO4zappMWfBvC4NNvO1xrZM">
+<button aria-label="Favorite product" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Hand-stitched Slip-ons</h4>
+<p class="font-body-sm text-body-sm text-secondary truncate">Vegetable Tanned Leather</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹1,450</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-through">₹1,999</span>
+</div>
+</div>
+<button class="w-full mt-2 py-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-lg flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm" onclick="addToOrder(&#39;Hand-stitched Slip-ons&#39;, &#39;1450&#39;)">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span class>Order</span>
+</button>
+</div>
+<!-- Product 3: Embossed Leather Daily Sandals -->
+<div class="bg-surface-container-low rounded-xl p-space-sm shadow-sm flex flex-col justify-between relative group">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden mb-space-xs bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High quality overhead photograph of embossed artisan leather daily comfort sandals with traditional Karnataka geometric tooling motif, deep chestnut brown finish on earthen terracotta floor." src="https://lh3.googleusercontent.com/aida/ALJJyrBZECKzpS0hrJQRtalkCUfrn_MzeAJNu8FxH_f7ylSYVOu2-f14GaFeJr99nOPfOqoW3JCjQnGsddtuFMC7PFRga6f-h9yna6ESMXQ_HQy2AN_p_Hdgu4zisqrp5S9tzhjhoUdHPSMD6UCsR7tKS8chM-9wNjhCk_V20DGgbxt29eayt_FaGcl_k1R70KVYn5RpQ-PVDKPMcOnbxRYeWmK4hCKUqpRIDobrLoeGObP2Hf5SE8k">
+<button aria-label="Favorite product" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Embossed Daily Sandals</h4>
+<p class="font-body-sm text-body-sm text-secondary truncate">Geometric Tooling Pattern</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹999</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-through">₹1,400</span>
+</div>
+</div>
+<button class="w-full mt-2 py-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-lg flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm" onclick="addToOrder(&#39;Embossed Daily Sandals&#39;, &#39;999&#39;)">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span class>Order</span>
+</button>
+</div>
+<!-- Product 4: Custom Festivity Jutti -->
+<div class="bg-surface-container-low rounded-xl p-space-sm shadow-sm flex flex-col justify-between relative group">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden mb-space-xs bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Festive Indian jutti craft with detailed zardozi and silk needlework hand-crafted on supple tan leather, captured on a woven craft loom texture with rich warm lighting." src="https://lh3.googleusercontent.com/aida/ALJJyrC-ifAXwxHza2R9O1LUUbuiYhdDDercthVPt0hj3E3lXHYvrSmcN9TRSppa8TqzHWQcaF_89wo-ar1SgYhnr-pcJMHKSblVGN-FR6S7ZojGjwJUL_WkDkZYKy_ssHEc8z5aPt_tWgoTNgGL4dRced5nHUZUZxghKrOZ1Tx3-01oAy_aALZkioNZioplWMfIv2uENFhWSDRKA4Ry9JTl75dMpw2jQoG7OJx4MRQfC-jq1ocfXtc">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm shadow-sm">
+            Festive
+          </span>
+<button aria-label="Favorite product" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/80 text-on-surface flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Festivity Embroidered Jutti</h4>
+<p class="font-body-sm text-body-sm text-secondary truncate">Silk &amp; Cord Needlework</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹1,650</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant line-through">₹2,200</span>
+</div>
+</div>
+<button class="w-full mt-2 py-2 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-lg flex items-center justify-center gap-1 active:scale-95 transition-all shadow-sm" onclick="addToOrder(&#39;Festivity Jutti&#39;, &#39;1650&#39;)">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span class>Order</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bulk Requirement Callout & Prompt -->
+<div class="px-margin-mobile pb-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-highest flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-start gap-space-sm">
+<span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</span>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bulk &amp; Retail Requirements?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Looking for customized batch orders, store consignments, or wedding trousseau gifting?</p>
+</div>
+</div>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-98 transition-all shadow-sm" onclick="document.getElementById(&#39;bulkModal&#39;).classList.remove(&#39;hidden&#39;)">
+<span class>Post a Buyer Requirement</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Bottom Sticky Assistant Dock -->
+<div class="sticky bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md p-margin-mobile shadow-[0_-4px_16px_rgba(44,24,16,0.06)] z-30">
+<div class="flex items-center gap-space-sm">
+<a class="flex-1 h-[52px] bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all" href="https://wa.me/?text=Hi%20Ravi%20Kumar,%20I%20am%20interested%20in%20your%20handcrafted%20footwear%20collection.">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+<span class>Message Ravi Kumar</span>
+</a>
+<!-- Quick Voice Mic Affordance -->
+<button aria-label="Speak directly to translate requirement into Kannada" class="w-[52px] h-[52px] rounded-xl bg-surface-container-high text-primary flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-transform" id="dockMicBtn">
+<span class="material-symbols-outlined text-[24px]">mic</span>
+</button>
+</div>
+</div>
+<!-- Modal for Custom Bulk Order -->
+<div class="hidden fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-margin-mobile transition-all" id="bulkModal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-space-md shadow-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">inventory</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Custom Bulk Order</h3>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" onclick="document.getElementById(&#39;bulkModal&#39;).classList.add(&#39;hidden&#39;)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Send your quantity and sizing specifics directly to Ravi Kumar via Craftora bilingual voice assistant.</p>
+<div class="space-y-space-xs">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1">Expected Quantity</label>
+<div class="flex gap-space-xs">
+<button class="flex-1 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container active:scale-95 transition-colors">10–25</button>
+<button class="flex-1 py-2 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md">25–50</button>
+<button class="flex-1 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container active:scale-95 transition-colors">100+</button>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1">Your Voice Note or Requirement</label>
+<div class="relative">
+<input class="w-full h-[52px] px-3 pr-12 rounded-xl bg-surface-container text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Speak or describe custom sizes, styles..." type="text">
+<button class="absolute right-2 top-2 w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex gap-space-xs">
+<button class="flex-1 h-[48px] rounded-xl bg-surface-container text-on-surface font-label-md text-label-md" onclick="document.getElementById(&#39;bulkModal&#39;).classList.add(&#39;hidden&#39;)">
+          Cancel
+        </button>
+<button class="flex-1 h-[48px] rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm" onclick="submitBulkOrder()">
+          Send to Artisan
+        </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Container -->
+<div class="fixed top-20 inset-x-margin-mobile z-50 pointer-events-none flex flex-col items-center gap-2" id="toastContainer"></div>
+</div>
+<script>
+  let isPlayingAudio = false;
+  const voiceBtn = document.getElementById('voiceListenBtn');
+  const audioIcon = document.getElementById('audioIcon');
+  const voiceStatus = document.getElementById('voiceStatus');
+
+  voiceBtn?.addEventListener('click', () => {
+    isPlayingAudio = !isPlayingAudio;
+    if (isPlayingAudio) {
+      audioIcon.textContent = 'pause';
+      voiceStatus.textContent = 'Playing: Ravi speaking in Kannada (Translated)';
+      showToast('Playing Craft Audio Narrative', 'graphic_eq');
+    } else {
+      audioIcon.textContent = 'volume_up';
+      voiceStatus.textContent = 'Listen to Ravi\'s craft narration';
+    }
+  });
+
+  const dockMic = document.getElementById('dockMicBtn');
+  dockMic?.addEventListener('click', () => {
+    showToast('AI Listening... Speak your inquiry in any language', 'mic');
+    dockMic.classList.toggle('bg-primary');
+    dockMic.classList.toggle('text-on-primary');
+    setTimeout(() => {
+      dockMic.classList.remove('bg-primary', 'text-on-primary');
+      showToast('Translated & transcribed to Kannada for Ravi', 'check_circle');
+    }, 2800);
+  });
+
+  function addToOrder(name, price) {
+    showToast(`Added ${name} (₹${price}) to inquiry`, 'done');
+  }
+
+  function submitBulkOrder() {
+    document.getElementById('bulkModal').classList.add('hidden');
+    showToast('Bulk inquiry dispatched directly to Ravi Kumar!', 'mark_email_read');
+  }
+
+  function showToast(message, iconName = 'info') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-label-md font-label-md pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0';
+    toast.innerHTML = `<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">${iconName}</span><span>${message}</span>`;
+    container.appendChild(toast);
+    
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-2', 'opacity-0');
+    });
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', '-translate-y-2');
+      setTimeout(() => toast.remove(), 300);
+    }, 2600);
+  }
+</script></main>
+
+</body></html>

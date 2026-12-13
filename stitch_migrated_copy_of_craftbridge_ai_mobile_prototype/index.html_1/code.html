@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><title>Craftora - Voice AI Assistant</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fef8f4;color:#1d1b19;font-family:'Plus Jakarta Sans',sans-serif;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 0.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#f6f0ec", "on-primary-fixed": "#390c00", "outline-variant": "#dec0b7", "secondary-fixed-dim": "#e3bfb2", "surface-dim": "#dfd9d5", "on-secondary-fixed-variant": "#5a4137", "on-secondary-container": "#795c52", "primary-fixed-dim": "#ffb59c", "error": "#ba1a1a", "secondary-fixed": "#ffdbce", "on-surface": "#1d1b19", "on-error": "#ffffff", "on-tertiary-fixed-variant": "#214f38", "on-secondary": "#ffffff", "secondary-container": "#fed8ca", "error-container": "#ffdad6", "surface": "#fef8f4", "primary-fixed": "#ffdbcf", "tertiary-container": "#507e64", "on-secondary-fixed": "#2a170f", "on-tertiary-fixed": "#002112", "outline": "#8a726a", "inverse-primary": "#ffb59c", "surface-bright": "#fef8f4", "on-primary-fixed-variant": "#822801", "surface-container-low": "#f8f2ee", "tertiary-fixed-dim": "#a0d2b3", "primary-container": "#bf542c", "secondary": "#74584e", "surface-container-lowest": "#ffffff", "inverse-surface": "#32302e", "background": "#fef8f4", "surface-variant": "#e7e1dd", "surface-container-high": "#ede7e3", "primary": "#9f3c16", "surface-tint": "#a23e18", "on-error-container": "#93000a", "on-primary": "#ffffff", "tertiary": "#37654c", "on-surface-variant": "#57423b", "on-tertiary": "#ffffff", "tertiary-fixed": "#bceece", "on-background": "#1d1b19", "surface-container": "#f3ede9", "on-primary-container": "#fffbff", "surface-container-highest": "#e7e1dd", "on-tertiary-container": "#f6fff6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "voice-touch-min": "4.5rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem", "space-md": "1rem", "card-padding": "1.25rem", "touch-min": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-tablet": "1.25rem", "gutter-mobile": "0.75rem", "space-2xl": "3rem", "space-xl": "2rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "700" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "700" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }] } } } };</script><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(44,24,16,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Craftora Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrDUqcjQNq6lV2BgpKO8edeFmpzm3VcvyfPF-LQAexs-KSZ9ZnlgFAVVtQ0bMfI0PK2qSYrS0H74ByK9SW_uXs3qSTUXPntDASuKTFKilm26pMi38jKDr8HwXxeu-g6xKx78dkhbf5ADf9JJoMhY7yM4odB5NeFJTESxnjp6RYiqt4wPBoqUrtzTTxUQVfEgFqQaCwJcG0ruX03EGe6Ik_jlc6CCvGrQc5frdfrdZgXIzalRh0A"><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm uppercase tracking-wider text-primary truncate leading-none mb-0.5">Craftora</span><span class="font-headline-sm text-headline-sm text-on-surface truncate leading-tight">Voice Ai Assistant</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Voice Assistive Input" class="w-11 h-11 rounded-full flex items-center justify-center text-primary hover:bg-secondary-container/40 transition-colors"><span class="material-symbols-outlined text-[24px]">mic</span></button><a class="w-11 h-11 flex items-center justify-center rounded-full hover:opacity-90 transition-opacity" data-path="artisan-profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VywlJ2F3ne38y2hMcMFKBv2z_7wuN1-mQf5APRw0gIDVl9xqxsvZtvesT98BQOlTRoIYZLj49U-Cnqo0b_6CmAVVspE4N-ozOUegNbYUbBQXoAWy6tmxsj7HGlVhYyzn26Z06CzuGll9-L5QTXCFTBwQcI3h0q2EV81iz3CPI0faFRey3EmffE_KPXhUDGdZo41y5Du4DYjn-onvYj5LIhHWI4-p59AVzwPaFINLJvf3qOUzd_ZANWNg"></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Sahayak Header Card -->
+<div class="px-margin-mobile pt-space-md pb-space-sm">
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-28 h-28 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center gap-space-sm relative z-10">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md shrink-0">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;">smart_toy</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-md text-headline-md text-on-surface truncate">Craftora Sahayak</h1>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm shrink-0">AI Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Your personal voice-powered artisan business advisor</p>
+</div>
+</div>
+<!-- Quick Metrics Ribbon -->
+<div class="mt-space-md pt-space-sm bg-surface-container rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex flex-col items-center flex-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Revenue</span>
+<span class="font-label-lg text-label-lg text-primary truncate">₹24,500</span>
+</div>
+<div class="w-px h-6 bg-outline-variant/40"></div>
+<div class="flex flex-col items-center flex-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Orders</span>
+<span class="font-label-lg text-label-lg text-on-surface truncate">34</span>
+</div>
+<div class="w-px h-6 bg-outline-variant/40"></div>
+<div class="flex flex-col items-center flex-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Rating</span>
+<div class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+<span class="font-label-lg text-label-lg text-on-surface">4.8</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Voice Prompt Chips Horizontal Scroll -->
+<div class="w-full overflow-x-auto py-space-xs px-margin-mobile flex gap-space-xs no-scrollbar items-center">
+<button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container hover:bg-secondary-container/60 active:scale-95 transition-all flex items-center gap-1.5 text-on-surface text-left" onclick="appendPrompt(&#39;Which product sells the most?&#39;)">
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+<span class="font-body-sm text-body-sm">Which product sells the most?</span>
+</button>
+<button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container hover:bg-secondary-container/60 active:scale-95 transition-all flex items-center gap-1.5 text-on-surface text-left" onclick="appendPrompt(&#39;How much stock do I have?&#39;)">
+<span class="material-symbols-outlined text-[16px] text-primary">inventory_2</span>
+<span class="font-body-sm text-body-sm">How much stock do I have?</span>
+</button>
+<button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container hover:bg-secondary-container/60 active:scale-95 transition-all flex items-center gap-1.5 text-on-surface text-left" onclick="appendPrompt(&#39;What should I make for Diwali?&#39;)">
+<span class="material-symbols-outlined text-[16px] text-primary">celebration</span>
+<span class="font-body-sm text-body-sm">What should I make for Diwali?</span>
+</button>
+<button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container hover:bg-secondary-container/60 active:scale-95 transition-all flex items-center gap-1.5 text-on-surface text-left" onclick="appendPrompt(&#39;Where are bulk buyers looking?&#39;)">
+<span class="material-symbols-outlined text-[16px] text-primary">store</span>
+<span class="font-body-sm text-body-sm">Where are bulk buyers looking?</span>
+</button>
+</div>
+<!-- Conversation Feed -->
+<div class="px-margin-mobile py-space-sm flex flex-col gap-space-md" id="conversation-container">
+<!-- User Voice Query Bubble (Lakshmi) -->
+<div class="flex flex-col items-end w-full">
+<div class="flex items-end gap-space-xs max-w-[88%]">
+<div class="flex flex-col items-end">
+<div class="bg-primary text-on-primary rounded-2xl rounded-br-xs p-space-md shadow-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<button class="w-10 h-10 rounded-full bg-on-primary/20 text-on-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform" id="voice-playback-btn" onclick="toggleAudio()">
+<span class="material-symbols-outlined text-[24px]" id="play-icon">play_arrow</span>
+</button>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md font-medium text-on-primary">“Which product is selling the most this month?”</p>
+<div class="flex items-center gap-1.5 mt-1">
+<!-- Audio Waveform Visualization -->
+<div class="flex items-center gap-0.5 h-3">
+<span class="w-0.5 h-2 bg-on-primary/70 rounded-full animate-pulse"></span>
+<span class="w-0.5 h-3 bg-on-primary rounded-full"></span>
+<span class="w-0.5 h-1.5 bg-on-primary/70 rounded-full"></span>
+<span class="w-0.5 h-3.5 bg-on-primary rounded-full animate-pulse"></span>
+<span class="w-0.5 h-2 bg-on-primary/80 rounded-full"></span>
+<span class="w-0.5 h-1 bg-on-primary/50 rounded-full"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary/80">0:06</span>
+</div>
+</div>
+</div>
+<div class="pt-space-xs mt-0.5 flex items-center justify-between text-on-primary/75">
+<span class="font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">translate</span>
+                Translated from Kannada
+              </span>
+<span class="font-label-sm text-label-sm">10:24 AM</span>
+</div>
+</div>
+</div>
+<img class="w-8 h-8 rounded-full object-cover shadow-sm shrink-0 mb-1" data-alt="Warm portrait photograph of Lakshmi, a confident smiling South Asian female artisan potter in her early forties wearing a clean traditional cotton sari, soft terracotta lighting in her natural workshop studio." src="https://lh3.googleusercontent.com/aida/ALJJyrAZ18OeXgIWoIa6zo-nopUonLOOgKlfB55YLwlaUIvAeT0Eho06gX0S8Yf5no2333oa3NCUVQIeWB0YmcLb-WxzAANq2gA6t_ML_mpzwHB4eFPPl3ViaG9Jzjy5Sm8LdMBaHAb5J48OXkXBLxmj9mlZULfyjUI8gc6aC1u0vWIuQP36um36Fx-j11PPAxGvuOeuq3p9HickGpul0SYUJlhGVCR9O64LRTAyWnI-jA1Muas8lg0">
+</div>
+</div>
+<!-- AI Response Card: Best Seller Spotlight -->
+<div class="flex flex-col items-start w-full">
+<div class="flex items-start gap-space-xs w-full max-w-[96%]">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 mt-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-space-sm">
+<div class="bg-surface-container-lowest rounded-2xl rounded-tl-xs p-space-md shadow-md flex flex-col gap-space-sm">
+<!-- Best Seller Badge & Title -->
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-[18px]">
+                  🥇
+                </div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">#1 Top Performer</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Terracotta Lamp is your #1 Best Seller!</h2>
+</div>
+</div>
+</div>
+<!-- Product Showcase Micro-banner -->
+<div class="flex gap-space-sm items-center bg-surface-container-low rounded-xl p-space-sm">
+<img class="w-16 h-16 rounded-lg object-cover shrink-0 shadow-sm" data-alt="Close up editorial studio shot of an artisanal handmade terracotta oil lamp with intricate organic perforations, warm ambient golden glow spilling through carved clay patterns, handcrafted warmth." src="https://lh3.googleusercontent.com/aida/ALJJyrCxyHtkhHqhb4tU3i-S0HquETPR9JmwxP6Hrg7HA3_l-OxVhsULVE0eV6RUeEI7i4va0DRbdNEOhtLfxLav3ChnfYL3zEqPpFWC6NL_DTZ5aeXAZHOxWVe8whAbXYMlVK-W2YfjnHfPQUY6rkpbfM3BAumvfJ8MZLR271BR4Ps2lpC8GVZ4wQD9wFb30pvqReAYYQ4gpl4uL_qlUm_I7EZ3RxcvibSdNoOIcXcptDOa6afB-0A">
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Traditional Fired Clay Diya Lamp</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Batch: Festive Clay Edition</span>
+<div class="mt-1 flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                    Low Stock: 4 left
+                  </span>
+</div>
+</div>
+</div>
+<!-- Stats Metric Cards -->
+<div class="grid grid-cols-2 gap-space-xs mt-1">
+<div class="bg-surface-container p-space-sm rounded-xl flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Units Sold</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">23</span>
+<span class="font-label-sm text-label-sm text-tertiary">+18% vs Sep</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant/80 mt-0.5">This month</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded-xl flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Revenue Made</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">₹6,900</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary mt-0.5 font-medium">28% of total income</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant text-label-sm font-label-sm pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified</span>
+                Verified Sales Ledger data
+              </span>
+<span class>10:24 AM</span>
+</div>
+</div>
+<!-- AI Strategic Business Recommendation Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary">Actionable Advice</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-on-tertiary-fixed-variant font-label-sm text-label-sm">High Impact</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+              High festive demand detected in <strong class="text-on-surface font-semibold">Bengaluru boutique home stores</strong>. We recommend firing <strong class="text-primary font-semibold">15–20 more Terracotta Lamps</strong> this week to maximize seasonal profit.
+            </p>
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Projected Upside</span>
+<span class="font-headline-sm text-headline-sm text-tertiary">+₹4,500 – ₹6,000</span>
+</div>
+<button class="h-10 px-space-md rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all flex items-center gap-1.5 shadow-sm" onclick="triggerAction()">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+<span class>Queue in Studio</span>
+</button>
+</div>
+</div>
+<!-- Voice Listen-Back / Audio Summary bar -->
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-secondary-container/50 text-on-surface flex items-center gap-1.5 active:scale-95 transition-all" onclick="readAloud()">
+<span class="material-symbols-outlined text-[16px] text-primary" id="read-icon">volume_up</span>
+<span class="font-label-sm text-label-sm" id="read-text">Listen in Kannada</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-secondary-container/50 text-on-surface-variant flex items-center gap-1 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span class="font-label-sm text-label-sm">Share Report</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Persistent Bottom Voice Interaction Bar -->
+<div class="sticky bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md pt-space-xs pb-space-sm px-margin-mobile shadow-[0_-8px_20px_-6px_rgba(44,24,16,0.06)] z-20 mt-space-md">
+<div class="bg-surface-container-lowest rounded-2xl shadow-lg p-space-xs flex items-center justify-between gap-space-xs">
+<!-- Text/Voice Hint Input Trigger -->
+<div class="flex-1 flex items-center gap-space-xs pl-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline">search</span>
+<input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none" id="user-input-box" placeholder="Tap to ask about sales, stock, pricing..." type="text">
+</div>
+<!-- Live Voice Mic FAB with Animated Terracotta Ring -->
+<div class="relative flex items-center justify-center shrink-0">
+<!-- Pulsing Ambient Rings -->
+<span class="absolute w-14 h-14 rounded-full bg-primary/20 animate-ping pointer-events-none opacity-75" id="pulse-ring"></span>
+<button aria-label="Tap to speak with Sahayak" class="relative w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_4px_14px_rgba(159,60,22,0.4)] active:scale-90 transition-all hover:bg-primary-container" id="main-mic-btn" onclick="toggleMicRecording()">
+<span class="material-symbols-outlined text-[24px]" id="mic-icon">mic</span>
+</button>
+</div>
+</div>
+<!-- Assistive Multilingual Hint -->
+<div class="flex items-center justify-center gap-1.5 mt-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">
+        Sahayak understands Kannada, Hindi, Tamil &amp; 9 more Indian languages
+      </p>
+</div>
+</div>
+</div>
+<script>
+  let isRecording = false;
+  let isPlayingUserAudio = false;
+  let isReadingAssistant = false;
+
+  function toggleMicRecording() {
+    isRecording = !isRecording;
+    const micBtn = document.getElementById('main-mic-btn');
+    const micIcon = document.getElementById('mic-icon');
+    const pulseRing = document.getElementById('pulse-ring');
+    const input = document.getElementById('user-input-box');
+
+    if (isRecording) {
+      micBtn.classList.remove('bg-primary');
+      micBtn.classList.add('bg-error');
+      micIcon.textContent = 'graphic_eq';
+      pulseRing.classList.remove('bg-primary/20');
+      pulseRing.classList.add('bg-error/30');
+      input.placeholder = "Listening in Kannada... Speak now";
+      
+      // Auto-stop simulation after 3.5s
+      setTimeout(() => {
+        if (isRecording) toggleMicRecording();
+      }, 3500);
+    } else {
+      micBtn.classList.remove('bg-error');
+      micBtn.classList.add('bg-primary');
+      micIcon.textContent = 'mic';
+      pulseRing.classList.remove('bg-error/30');
+      pulseRing.classList.add('bg-primary/20');
+      input.placeholder = "Tap to ask about sales, stock, pricing...";
+    }
+  }
+
+  function appendPrompt(text) {
+    const input = document.getElementById('user-input-box');
+    input.value = text;
+    input.focus();
+  }
+
+  function toggleAudio() {
+    isPlayingUserAudio = !isPlayingUserAudio;
+    const playIcon = document.getElementById('play-icon');
+    playIcon.textContent = isPlayingUserAudio ? 'pause' : 'play_arrow';
+  }
+
+  function readAloud() {
+    isReadingAssistant = !isReadingAssistant;
+    const readIcon = document.getElementById('read-icon');
+    const readText = document.getElementById('read-text');
+    
+    if (isReadingAssistant) {
+      readIcon.textContent = 'pause_circle';
+      readText.textContent = 'Playing Kannada Audio...';
+      setTimeout(() => {
+        readIcon.textContent = 'volume_up';
+        readText.textContent = 'Listen in Kannada';
+        isReadingAssistant = false;
+      }, 4000);
+    } else {
+      readIcon.textContent = 'volume_up';
+      readText.textContent = 'Listen in Kannada';
+    }
+  }
+
+  function triggerAction() {
+    alert("Terracotta Lamp batch added to your Studio production queue! 🪔");
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(44,24,16,0.06)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-space-xs max-w-lg mx-auto"><a class="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl text-on-surface-variant hover:text-on-surface transition-all group" data-path="marketplace-discover" href="#"><span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform">storefront</span><span class="font-label-sm text-label-sm mt-0.5">Discover</span></a><a class="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl text-on-surface-variant hover:text-on-surface transition-all group" data-path="artisan-studio" href="#"><span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform">handyman</span><span class="font-label-sm text-label-sm mt-0.5">Studio</span></a><div class="flex flex-col items-center justify-center -mt-5"><a aria-current="page" aria-label="Voice Bridge AI Assistant" class="w-voice-touch-min h-voice-touch-min rounded-full bg-primary shadow-[0_8px_20px_-3px_rgba(159,60,22,0.35)] flex items-center justify-center hover:bg-primary-container active:scale-95 transition-all text-primary font-bold" data-path="voice-ai-assistant" href="#"><span class="material-symbols-outlined text-[32px]">mic</span></a></div><a class="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl text-on-surface-variant hover:text-on-surface transition-all group" data-path="craft-stories" href="#"><span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform">auto_stories</span><span class="font-label-sm text-label-sm mt-0.5">Stories</span></a><a class="flex flex-col items-center justify-center min-w-[3rem] min-h-[3rem] px-2 py-1 rounded-xl text-on-surface-variant hover:text-on-surface transition-all group" data-path="conversations-orders" href="#"><span class="material-symbols-outlined text-[24px] group-hover:scale-105 transition-transform">forum</span><span class="font-label-sm text-label-sm mt-0.5">Orders</span></a></div></nav>
+
+</body></html>

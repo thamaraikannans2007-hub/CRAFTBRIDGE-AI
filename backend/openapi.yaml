@@ -1,0 +1,3366 @@
+openapi: 3.0.3
+info:
+  title: CraftBridge AI API
+  version: 1.0.0
+  description: Marketplace, artisan profiles, work opportunities and AI service integrations.
+paths:
+  /api/accounts/login/:
+    post:
+      operationId: accounts_login_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailTokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmailTokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmailTokenObtainPair'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailTokenObtainPair'
+          description: ''
+  /api/accounts/logout/:
+    post:
+      operationId: accounts_logout_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Logout'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Logout'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Logout'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '205':
+          description: No response body
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/accounts/me/:
+    get:
+      operationId: accounts_me_retrieve
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    put:
+      operationId: accounts_me_update
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: accounts_me_partial_update
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/accounts/refresh/:
+    post:
+      operationId: accounts_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/accounts/register/:
+    post:
+      operationId: accounts_register_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Registration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Registration'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Registration'
+          description: ''
+  /api/ai/demo/:
+    get:
+      operationId: ai_demo_retrieve
+      description: Authenticated read-only status so clients can explain expired access.
+      tags:
+      - ai
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoAccessStatus'
+          description: ''
+  /api/ai/demo/admin/:
+    get:
+      operationId: ai_demo_admin_retrieve
+      description: Superuser-only controls and aggregate usage/health diagnostics.
+      tags:
+      - ai
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoAccessDashboard'
+          description: ''
+    patch:
+      operationId: ai_demo_admin_partial_update
+      description: Superuser-only controls and aggregate usage/health diagnostics.
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDemoAccessAdminUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDemoAccessAdminUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDemoAccessAdminUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoAccessDashboard'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/enhance/:
+    post:
+      operationId: ai_enhance_create
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HostedImageEnhancementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HostedImageEnhancementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HostedImageEnhancementRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/estimate-price/:
+    post:
+      operationId: ai_estimate_price_create
+      description: Return an indicative price range from the artisan's declared costs.
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceEstimateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PriceEstimateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PriceEstimateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceEstimateResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/generate-description/:
+    post:
+      operationId: ai_generate_description_create
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GroqProductDescriptionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GroqProductDescriptionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GroqProductDescriptionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedProductDescriptionResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/generate-listing/:
+    post:
+      operationId: ai_generate_listing_create
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoiceListingGenerationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VoiceListingGenerationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VoiceListingGenerationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedProductListing'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/jobs/:
+    get:
+      operationId: ai_jobs_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - ai
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAIProcessingJobList'
+          description: ''
+  /api/ai/jobs/{id}/:
+    get:
+      operationId: ai_jobs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - ai
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AIProcessingJob'
+          description: ''
+  /api/ai/transcribe/:
+    post:
+      operationId: ai_transcribe_create
+      description: Server-only Groq transcription; non-English translation uses original
+        audio.
+      tags:
+      - ai
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VoiceTranscriptionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VoiceTranscriptionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroqVoiceTranscriptionResult'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/transcribe-audio/:
+    post:
+      operationId: ai_transcribe_audio_create
+      description: Compatibility endpoint preserving the original response contract.
+      tags:
+      - ai
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VoiceTranscriptionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VoiceTranscriptionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoiceTranscriptionResult'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/ai/translate-to-english/:
+    post:
+      operationId: ai_translate_to_english_create
+      tags:
+      - ai
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoiceTranslationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VoiceTranslationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VoiceTranslationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoiceTranslationResult'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '502':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '504':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/artisans/:
+    get:
+      operationId: artisans_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - artisans
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPublicArtisanProfileList'
+          description: ''
+  /api/artisans/{id}/:
+    get:
+      operationId: artisans_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this artisan profile.
+        required: true
+      tags:
+      - artisans
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicArtisanProfile'
+          description: ''
+  /api/artisans/profile/:
+    get:
+      operationId: artisans_profile_retrieve
+      tags:
+      - artisans
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtisanProfile'
+          description: ''
+    post:
+      operationId: artisans_profile_create
+      tags:
+      - artisans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtisanProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ArtisanProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ArtisanProfile'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtisanProfile'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: artisans_profile_partial_update
+      tags:
+      - artisans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedArtisanProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedArtisanProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedArtisanProfile'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtisanProfile'
+          description: ''
+  /api/enquiries/:
+    get:
+      operationId: enquiries_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - enquiries
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEnquiryList'
+          description: ''
+    post:
+      operationId: enquiries_create
+      tags:
+      - enquiries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Enquiry'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Enquiry'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Enquiry'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enquiry'
+          description: ''
+  /api/enquiries/{id}/:
+    get:
+      operationId: enquiries_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this enquiry.
+        required: true
+      tags:
+      - enquiries
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Enquiry'
+          description: ''
+    patch:
+      operationId: enquiries_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this enquiry.
+        required: true
+      tags:
+      - enquiries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEnquiryUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEnquiryUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEnquiryUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnquiryUpdate'
+          description: ''
+  /api/health/:
+    get:
+      operationId: health_retrieve
+      description: Readiness probe; returns no provider, database, or environment
+        details.
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+          description: ''
+  /api/integrations/listings/:
+    get:
+      operationId: integrations_listings_list
+      tags:
+      - integrations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MarketplaceListingStatus'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/integrations/marketplaces/:
+    get:
+      operationId: integrations_marketplaces_retrieve
+      tags:
+      - integrations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/integrations/marketplaces/{marketplace}/export/:
+    post:
+      operationId: integrations_marketplaces_export_create
+      parameters:
+      - in: path
+        name: marketplace
+        schema:
+          type: string
+        required: true
+      tags:
+      - integrations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarketplaceExportRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MarketplaceExportRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MarketplaceExportRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/marketplace/categories/:
+    get:
+      operationId: marketplace_categories_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - marketplace
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+  /api/marketplace/products/:
+    get:
+      operationId: marketplace_products_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - marketplace
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMarketplaceProductList'
+          description: ''
+  /api/marketplace/products/{id}/:
+    get:
+      operationId: marketplace_products_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - marketplace
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarketplaceProduct'
+          description: ''
+  /api/opportunities/:
+    get:
+      operationId: opportunities_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - opportunities
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOpportunityList'
+          description: ''
+    post:
+      operationId: opportunities_create
+      tags:
+      - opportunities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+  /api/opportunities/{id}/:
+    get:
+      operationId: opportunities_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this opportunity.
+        required: true
+      tags:
+      - opportunities
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+    patch:
+      operationId: opportunities_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this opportunity.
+        required: true
+      tags:
+      - opportunities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOpportunity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOpportunity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOpportunity'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+    delete:
+      operationId: opportunities_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this opportunity.
+        required: true
+      tags:
+      - opportunities
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/opportunities/{id}/apply/:
+    post:
+      operationId: opportunities_apply_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this opportunity.
+        required: true
+      tags:
+      - opportunities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+  /api/opportunities/{id}/close/:
+    post:
+      operationId: opportunities_close_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this opportunity.
+        required: true
+      tags:
+      - opportunities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+  /api/opportunities/applications/:
+    get:
+      operationId: opportunities_applications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - opportunities
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedApplicationList'
+          description: ''
+  /api/opportunities/applications/{id}/:
+    get:
+      operationId: opportunities_applications_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this application.
+        required: true
+      tags:
+      - opportunities
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Application'
+          description: ''
+    patch:
+      operationId: opportunities_applications_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this application.
+        required: true
+      tags:
+      - opportunities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationStatus'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationStatus'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationStatus'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationStatus'
+          description: ''
+  /api/opportunities/applications/{id}/withdraw/:
+    post:
+      operationId: opportunities_applications_withdraw_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this application.
+        required: true
+      tags:
+      - opportunities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Application'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Application'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Application'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Application'
+          description: ''
+  /api/products/:
+    get:
+      operationId: products_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductList'
+          description: ''
+    post:
+      operationId: products_create
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Product'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Product'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/products/{id}/:
+    get:
+      operationId: products_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this product.
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    put:
+      operationId: products_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Product'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Product'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    patch:
+      operationId: products_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProduct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProduct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProduct'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    delete:
+      operationId: products_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this product.
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/products/{id}/publish/:
+    post:
+      operationId: products_publish_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Product'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Product'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/products/{id}/unpublish/:
+    post:
+      operationId: products_unpublish_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Product'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Product'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/products/{product_id}/images/:
+    post:
+      operationId: products_images_create
+      parameters:
+      - in: path
+        name: product_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductImageUpload'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductImageUpload'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductImage'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/products/images/{image_id}/enhanced/download/:
+    get:
+      operationId: products_images_enhanced_download_retrieve
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/products/images/{image_id}/selection/:
+    patch:
+      operationId: products_images_selection_partial_update
+      parameters:
+      - in: path
+        name: image_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductImageVariantRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProductImageVariantRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProductImageVariantRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductImage'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/products/published/:
+    get:
+      operationId: products_published_retrieve
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+components:
+  schemas:
+    AIOperationResultStatusEnum:
+      enum:
+      - succeeded
+      type: string
+      description: '* `succeeded` - succeeded'
+    AIProcessingJob:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/KindEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AIProcessingJobStatusEnum'
+          readOnly: true
+        product:
+          type: integer
+          readOnly: true
+          nullable: true
+        product_image:
+          type: integer
+          readOnly: true
+          nullable: true
+        input_payload:
+          readOnly: true
+        result_payload:
+          readOnly: true
+        error_code:
+          type: string
+          readOnly: true
+        error_message:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        finished_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - error_code
+      - error_message
+      - finished_at
+      - id
+      - input_payload
+      - kind
+      - product
+      - product_image
+      - result_payload
+      - status
+      - updated_at
+    AIProcessingJobStatusEnum:
+      enum:
+      - processing
+      - succeeded
+      - failed
+      type: string
+      description: |-
+        * `processing` - Processing
+        * `succeeded` - Succeeded
+        * `failed` - Failed
+    AIUsageLimitAdmin:
+      type: object
+      properties:
+        module:
+          $ref: '#/components/schemas/ModuleEnum'
+        per_user_per_hour:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        per_ip_per_hour:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        max_concurrent:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - module
+    Application:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        opportunity_id:
+          type: integer
+          readOnly: true
+        opportunity_title:
+          type: string
+          readOnly: true
+        applicant_id:
+          type: integer
+          readOnly: true
+        applicant_name:
+          type: string
+          readOnly: true
+        message:
+          type: string
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ApplicationStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - applicant_id
+      - applicant_name
+      - created_at
+      - id
+      - opportunity_id
+      - opportunity_title
+      - status
+      - updated_at
+    ApplicationReviewStatusEnum:
+      enum:
+      - in_review
+      - accepted
+      - rejected
+      type: string
+      description: |-
+        * `in_review` - in_review
+        * `accepted` - accepted
+        * `rejected` - rejected
+    ApplicationStatus:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ApplicationReviewStatusEnum'
+      required:
+      - status
+    ApplicationStatusEnum:
+      enum:
+      - submitted
+      - in_review
+      - accepted
+      - rejected
+      - withdrawn
+      type: string
+      description: |-
+        * `submitted` - Submitted
+        * `in_review` - In review
+        * `accepted` - Accepted
+        * `rejected` - Rejected
+        * `withdrawn` - Withdrawn
+    ArtisanProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: integer
+          readOnly: true
+        display_name:
+          type: string
+          maxLength: 120
+        craft:
+          type: string
+          maxLength: 120
+        biography:
+          type: string
+        location:
+          type: string
+          maxLength: 255
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 30
+        years_of_experience:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        profile_image_url:
+          type: string
+          format: uri
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - craft
+      - created_at
+      - display_name
+      - id
+      - location
+      - updated_at
+      - user_id
+    BlankEnum:
+      enum:
+      - ''
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        slug:
+          type: string
+          maxLength: 90
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+      required:
+      - id
+      - name
+      - slug
+    ComplexityEnum:
+      enum:
+      - simple
+      - medium
+      - complex
+      type: string
+      description: |-
+        * `simple` - simple
+        * `medium` - medium
+        * `complex` - complex
+    ConfidenceEnum:
+      enum:
+      - indicative
+      type: string
+      description: '* `indicative` - indicative'
+    CurrencyEnum:
+      enum:
+      - INR
+      type: string
+      description: '* `INR` - INR'
+    DemoAccessDashboard:
+      type: object
+      properties:
+        demo: {}
+        global_limits: {}
+        usage: {}
+        limits:
+          type: array
+          items: {}
+        provider_health: {}
+      required:
+      - demo
+      - global_limits
+      - limits
+      - provider_health
+      - usage
+    DemoAccessStatus:
+      type: object
+      properties:
+        initialized:
+          type: boolean
+        enabled:
+          type: boolean
+        ai_enabled:
+          type: boolean
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        expired:
+          type: boolean
+        not_started:
+          type: boolean
+        remaining_seconds:
+          type: integer
+          nullable: true
+      required:
+      - ai_enabled
+      - enabled
+      - expired
+      - expires_at
+      - initialized
+      - not_started
+      - remaining_seconds
+      - starts_at
+    DesiredIncreaseEnum:
+      enum:
+      - 2
+      - 4
+      type: integer
+      description: |-
+        * `2` - 2
+        * `4` - 4
+    EmailTokenObtainPair:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    Enquiry:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer_id:
+          type: integer
+          readOnly: true
+        artisan:
+          type: integer
+        artisan_name:
+          type: string
+          readOnly: true
+          default: ''
+        product:
+          type: integer
+          nullable: true
+        product_title:
+          type: string
+          readOnly: true
+          default: ''
+        subject:
+          type: string
+          maxLength: 160
+        message:
+          type: string
+        response:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EnquiryStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        responded_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - artisan
+      - artisan_name
+      - created_at
+      - customer_id
+      - id
+      - message
+      - product_title
+      - responded_at
+      - response
+      - status
+      - updated_at
+    EnquiryStatusEnum:
+      enum:
+      - new
+      - read
+      - replied
+      - closed
+      type: string
+      description: |-
+        * `new` - New
+        * `read` - Read
+        * `replied` - Replied
+        * `closed` - Closed
+    EnquiryUpdate:
+      type: object
+      properties:
+        response:
+          type: string
+        status:
+          $ref: '#/components/schemas/EnquiryUpdateStatusEnum'
+    EnquiryUpdateStatusEnum:
+      enum:
+      - read
+      - replied
+      - closed
+      type: string
+      description: |-
+        * `read` - read
+        * `replied` - replied
+        * `closed` - closed
+    GeneratedProductDescriptionResponse:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 5000
+        category:
+          type: string
+          maxLength: 80
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 20
+        keywords:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 20
+        success:
+          type: boolean
+      required:
+      - category
+      - description
+      - keywords
+      - success
+      - tags
+      - title
+    GeneratedProductListing:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/AIOperationResultStatusEnum'
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        keywords:
+          type: array
+          items:
+            type: string
+      required:
+      - category
+      - description
+      - keywords
+      - status
+      - tags
+      - title
+    GroqProductDescriptionRequest:
+      type: object
+      properties:
+        transcription:
+          type: string
+          maxLength: 16000
+        additional_details: {}
+      required:
+      - transcription
+    GroqVoiceTranscriptionResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        detected_language:
+          type: string
+          nullable: true
+        original_transcription:
+          type: string
+        english_transcription:
+          type: string
+        translated:
+          type: boolean
+        provider:
+          $ref: '#/components/schemas/ProviderEnum'
+        translation_error:
+          type: string
+        error_code:
+          type: string
+        provider_error_code:
+          type: string
+      required:
+      - detected_language
+      - english_transcription
+      - original_transcription
+      - provider
+      - success
+      - translated
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/HealthStatusEnum'
+      required:
+      - status
+    HealthStatusEnum:
+      enum:
+      - ok
+      - unavailable
+      type: string
+      description: |-
+        * `ok` - ok
+        * `unavailable` - unavailable
+    HostedImageEnhancementRequest:
+      type: object
+      properties:
+        image_id:
+          type: integer
+          minimum: 1
+        operation:
+          allOf:
+          - $ref: '#/components/schemas/OperationEnum'
+          default: auto
+        desired_increase:
+          allOf:
+          - $ref: '#/components/schemas/DesiredIncreaseEnum'
+          default: 2
+      required:
+      - image_id
+    ImageTypeEnum:
+      enum:
+      - image/jpeg
+      - image/png
+      - image/webp
+      type: string
+      description: |-
+        * `image/jpeg` - JPEG
+        * `image/png` - PNG
+        * `image/webp` - WebP
+    KindEnum:
+      enum:
+      - image_enhancement
+      - description_generation
+      type: string
+      description: |-
+        * `image_enhancement` - Image enhancement
+        * `description_generation` - Description generation
+    Logout:
+      type: object
+      properties:
+        refresh:
+          type: string
+      required:
+      - refresh
+    MarketplaceExportRequest:
+      type: object
+      properties:
+        product_id:
+          type: integer
+          minimum: 1
+      required:
+      - product_id
+    MarketplaceListingStatus:
+      type: object
+      properties:
+        id:
+          type: integer
+        product_id:
+          type: integer
+        marketplace:
+          type: string
+        status:
+          type: string
+        external_listing_id:
+          type: string
+        external_product_url:
+          type: string
+        last_synced_at:
+          type: string
+          format: date-time
+          nullable: true
+        error_message:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - error_message
+      - external_listing_id
+      - external_product_url
+      - id
+      - last_synced_at
+      - marketplace
+      - product_id
+      - status
+      - updated_at
+    MarketplaceProduct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        owner_id:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        category_detail:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        source_transcription:
+          type: string
+          writeOnly: true
+          maxLength: 16000
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 30
+        keywords:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 30
+        stock_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_published:
+          type: boolean
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductImage'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        artisan:
+          readOnly: true
+      required:
+      - artisan
+      - category_detail
+      - created_at
+      - description
+      - id
+      - images
+      - is_published
+      - owner_id
+      - price
+      - published_at
+      - title
+      - updated_at
+    ModuleEnum:
+      enum:
+      - image_enhancement
+      - speech_to_text
+      - translation
+      - description_generation
+      - listing_generation
+      - price_estimation
+      type: string
+      description: |-
+        * `image_enhancement` - Image enhancement
+        * `speech_to_text` - Speech to text
+        * `translation` - Translation
+        * `description_generation` - Description generation
+        * `listing_generation` - Product listing generation
+        * `price_estimation` - Price estimation
+    OperationEnum:
+      enum:
+      - auto
+      - restore
+      - upscale
+      - low_light
+      type: string
+      description: |-
+        * `auto` - auto
+        * `restore` - restore
+        * `upscale` - upscale
+        * `low_light` - low_light
+    Opportunity:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        creator_id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        craft:
+          type: string
+          maxLength: 120
+        location:
+          type: string
+          maxLength: 255
+        work_type:
+          $ref: '#/components/schemas/WorkTypeEnum'
+        budget_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,2})?$
+          nullable: true
+        positions:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        application_deadline:
+          type: string
+          format: date
+          nullable: true
+        is_open:
+          type: boolean
+          readOnly: true
+        application_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - application_count
+      - created_at
+      - creator_id
+      - description
+      - id
+      - is_open
+      - title
+      - updated_at
+    PaginatedAIProcessingJobList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AIProcessingJob'
+    PaginatedApplicationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Application'
+    PaginatedCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    PaginatedEnquiryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Enquiry'
+    PaginatedMarketplaceProductList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MarketplaceProduct'
+    PaginatedOpportunityList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opportunity'
+    PaginatedProductList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+    PaginatedPublicArtisanProfileList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicArtisanProfile'
+    PatchedApplicationStatus:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ApplicationReviewStatusEnum'
+    PatchedArtisanProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: integer
+          readOnly: true
+        display_name:
+          type: string
+          maxLength: 120
+        craft:
+          type: string
+          maxLength: 120
+        biography:
+          type: string
+        location:
+          type: string
+          maxLength: 255
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          maxLength: 30
+        years_of_experience:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        profile_image_url:
+          type: string
+          format: uri
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedDemoAccessAdminUpdate:
+      type: object
+      properties:
+        initialize:
+          type: boolean
+        enabled:
+          type: boolean
+        ai_enabled:
+          type: boolean
+        duration_days:
+          type: integer
+          maximum: 30
+          minimum: 1
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+        global_requests_per_hour:
+          type: integer
+          maximum: 1000000
+          minimum: 1
+        global_max_concurrent:
+          type: integer
+          maximum: 100
+          minimum: 1
+        limits:
+          type: array
+          items:
+            $ref: '#/components/schemas/AIUsageLimitAdmin'
+    PatchedEnquiryUpdate:
+      type: object
+      properties:
+        response:
+          type: string
+        status:
+          $ref: '#/components/schemas/EnquiryUpdateStatusEnum'
+    PatchedOpportunity:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        creator_id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        craft:
+          type: string
+          maxLength: 120
+        location:
+          type: string
+          maxLength: 255
+        work_type:
+          $ref: '#/components/schemas/WorkTypeEnum'
+        budget_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,2})?$
+          nullable: true
+        positions:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        application_deadline:
+          type: string
+          format: date
+          nullable: true
+        is_open:
+          type: boolean
+          readOnly: true
+        application_count:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedProduct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        owner_id:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        category_detail:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        source_transcription:
+          type: string
+          writeOnly: true
+          maxLength: 16000
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 30
+        keywords:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 30
+        stock_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_published:
+          type: boolean
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductImage'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedProductImageVariantRequest:
+      type: object
+      properties:
+        variant:
+          $ref: '#/components/schemas/ProductImageVariantEnum'
+    PatchedUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        full_name:
+          type: string
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+    PriceEstimateRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          maxLength: 80
+        material:
+          type: string
+          maxLength: 120
+        material_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        labour_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        additional_expenses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          default: '0.00'
+        production_hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        complexity:
+          $ref: '#/components/schemas/ComplexityEnum'
+        profit_margin:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        comparable_market_prices:
+          type: array
+          items:
+            type: string
+            format: decimal
+            pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          maxItems: 10
+          minItems: 1
+      required:
+      - category
+      - complexity
+      - labour_cost
+      - material
+      - material_cost
+      - production_hours
+    PriceEstimateResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        minimum_price:
+          type: number
+          format: double
+          minimum: 0
+        maximum_price:
+          type: number
+          format: double
+          minimum: 0
+        recommended_price:
+          type: number
+          format: double
+          minimum: 0
+        pricing_method:
+          $ref: '#/components/schemas/PricingMethodEnum'
+        confidence:
+          $ref: '#/components/schemas/ConfidenceEnum'
+        explanation:
+          type: array
+          items:
+            type: string
+      required:
+      - confidence
+      - currency
+      - explanation
+      - maximum_price
+      - minimum_price
+      - pricing_method
+      - recommended_price
+      - success
+    PricingMethodEnum:
+      enum:
+      - cost_based
+      type: string
+      description: '* `cost_based` - cost_based'
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        owner_id:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        category_detail:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        source_transcription:
+          type: string
+          writeOnly: true
+          maxLength: 16000
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 30
+        keywords:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 30
+        stock_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_published:
+          type: boolean
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductImage'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category_detail
+      - created_at
+      - description
+      - id
+      - images
+      - is_published
+      - owner_id
+      - price
+      - published_at
+      - title
+      - updated_at
+    ProductImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+        original_image_url:
+          type: string
+          readOnly: true
+        enhanced_image_url:
+          type: string
+          readOnly: true
+        listing_image_url:
+          type: string
+          readOnly: true
+        selected_variant:
+          $ref: '#/components/schemas/ProductImageVariantEnum'
+        image_type:
+          oneOf:
+          - $ref: '#/components/schemas/ImageTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        processing_status:
+          $ref: '#/components/schemas/ProductImageProcessingStatusEnum'
+        original_metadata: {}
+        enhanced_metadata:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - enhanced_image_url
+      - enhanced_metadata
+      - id
+      - listing_image_url
+      - original_image_url
+      - product
+    ProductImageProcessingStatusEnum:
+      enum:
+      - pending
+      - processing
+      - completed
+      - failed
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `processing` - Processing
+        * `completed` - Completed
+        * `failed` - Failed
+    ProductImageUpload:
+      type: object
+      properties:
+        image:
+          type: string
+          format: uri
+          writeOnly: true
+      required:
+      - image
+    ProductImageVariantEnum:
+      enum:
+      - original
+      - enhanced
+      type: string
+      description: |-
+        * `original` - Original
+        * `enhanced` - Enhanced
+    ProviderEnum:
+      enum:
+      - groq
+      - browser
+      type: string
+      description: |-
+        * `groq` - groq
+        * `browser` - browser
+    PublicArtisanProfile:
+      type: object
+      description: Public fields for discovery; private contact details stay owner-only.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: integer
+          readOnly: true
+        display_name:
+          type: string
+          readOnly: true
+        craft:
+          type: string
+          readOnly: true
+        biography:
+          type: string
+          readOnly: true
+        location:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          readOnly: true
+        state:
+          type: string
+          readOnly: true
+        years_of_experience:
+          type: integer
+          readOnly: true
+        profile_image_url:
+          type: string
+          format: uri
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - biography
+      - city
+      - craft
+      - created_at
+      - display_name
+      - id
+      - location
+      - profile_image_url
+      - state
+      - updated_at
+      - user_id
+      - years_of_experience
+    Registration:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+      required:
+      - email
+      - id
+      - password
+      - role
+    RoleEnum:
+      enum:
+      - artisan
+      - customer
+      type: string
+      description: |-
+        * `artisan` - Artisan
+        * `customer` - Customer
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        full_name:
+          type: string
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - date_joined
+      - email
+      - full_name
+      - id
+      - role
+    VoiceListingGenerationRequest:
+      type: object
+      properties:
+        english_transcription:
+          type: string
+          maxLength: 16000
+      required:
+      - english_transcription
+    VoiceTranscriptionRequest:
+      type: object
+      properties:
+        audio:
+          type: string
+          format: uri
+          writeOnly: true
+      required:
+      - audio
+    VoiceTranscriptionResult:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/AIOperationResultStatusEnum'
+        transcript:
+          type: string
+        detected_language:
+          type: string
+          nullable: true
+      required:
+      - detected_language
+      - status
+      - transcript
+    VoiceTranslationRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          maxLength: 16000
+        source_language:
+          type: string
+          default: ''
+          maxLength: 64
+      required:
+      - text
+    VoiceTranslationResult:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/AIOperationResultStatusEnum'
+        english_text:
+          type: string
+        translated:
+          type: boolean
+      required:
+      - english_text
+      - status
+      - translated
+    WorkTypeEnum:
+      enum:
+      - commission
+      - contract
+      - part_time
+      - full_time
+      type: string
+      description: |-
+        * `commission` - Commission
+        * `contract` - Contract
+        * `part_time` - Part time
+        * `full_time` - Full time
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

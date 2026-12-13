@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><title>CraftBridge AI</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#fef8f4;color:#1d1b19;font-family:'Plus Jakarta Sans',sans-serif;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#f6f0ec", "on-primary-fixed": "#390c00", "outline-variant": "#dec0b7", "secondary-fixed-dim": "#e3bfb2", "surface-dim": "#dfd9d5", "on-secondary-fixed-variant": "#5a4137", "on-secondary-container": "#795c52", "primary-fixed-dim": "#ffb59c", "error": "#ba1a1a", "secondary-fixed": "#ffdbce", "on-surface": "#1d1b19", "on-error": "#ffffff", "on-tertiary-fixed-variant": "#214f38", "on-secondary": "#ffffff", "secondary-container": "#fed8ca", "error-container": "#ffdad6", "surface": "#fef8f4", "primary-fixed": "#ffdbcf", "tertiary-container": "#507e64", "on-secondary-fixed": "#2a170f", "on-tertiary-fixed": "#002112", "outline": "#8a726a", "inverse-primary": "#ffb59c", "surface-bright": "#fef8f4", "on-primary-fixed-variant": "#822801", "surface-container-low": "#f8f2ee", "tertiary-fixed-dim": "#a0d2b3", "primary-container": "#bf542c", "secondary": "#74584e", "surface-container-lowest": "#ffffff", "inverse-surface": "#32302e", "background": "#fef8f4", "surface-variant": "#e7e1dd", "surface-container-high": "#ede7e3", "primary": "#9f3c16", "surface-tint": "#a23e18", "on-error-container": "#93000a", "on-primary": "#ffffff", "tertiary": "#37654c", "on-surface-variant": "#57423b", "on-tertiary": "#ffffff", "tertiary-fixed": "#bceece", "on-background": "#1d1b19", "surface-container": "#f3ede9", "on-primary-container": "#fffbff", "surface-container-highest": "#e7e1dd", "on-tertiary-container": "#f6fff6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "voice-touch-min": "4.5rem", "margin-tablet": "2rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem", "space-md": "1rem", "card-padding": "1.25rem", "touch-min": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-tablet": "1.25rem", "gutter-mobile": "0.75rem", "space-2xl": "3rem", "space-xl": "2rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "700" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "26px", "fontWeight": "700" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }] } } } };</script><style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface min-h-[884px] flex flex-col pt-safe pb-safe antialiased" data-stitch-vh="min-h-[884px]===min-h-screen"><main class="flex-1 flex flex-col relative w-full bg-surface"><div class="flex flex-col w-full px-margin-mobile pb-space-2xl space-y-space-lg">
+<!-- Brand & Mission Intro Banner -->
+<section class="flex flex-col items-center text-center pt-space-md space-y-space-xs"><div class="w-full flex justify-between items-center px-1 mb-2"><div class="inline-flex items-center space-x-space-xs px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm shadow-sm"><span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span><span class>Empowering 50,000+ Rural Makers</span></div><button id="sound-toggle-btn" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface text-label-sm font-label-sm shadow-sm active:scale-95 transition-all" title="Toggle Sound"><span id="sound-toggle-icon" class="material-symbols-outlined text-[16px] text-primary">volume_up</span><span id="sound-toggle-label" class>Sound ON</span></button></div><div class="space-y-1 flex flex-col items-center"><div class="flex items-center justify-center space-x-2"><div class="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-primary-fixed"><img src="https://lh3.googleusercontent.com/aida/AEtjO1XwBVfqOpGkfB8PzNY0b7uqHD1ev3bsS5vOhIGl_mCcdPGT1hbdF71eHMWVOQw87tAdhoZMpz45RoQzMGSo4dLzKH6YbOcWLYGQOHPGj6fksPXNC7gm-oTt0LlRAA_4ehBxAoWMs4-HjJVabPTKvI0OtcJcXPRAlVYUq2nsKyvXeW4sFwPx1-PtzohYjnAmyPGdkMx6ZMNXF7lRo72HLE-S-yz939uEfWoYVCUJEpBDyEuj2Z8dOTOaaA" alt="CraftBridge AI Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML=&#39;&lt;span class=\&#39;material-symbols-outlined text-primary text-[24px]\&#39;&gt;handyman&lt;/span&gt;&#39;"></div><span id="app-title" class="font-headline-xl-mobile text-headline-xl-mobile text-primary tracking-tight font-bold">CraftBridge AI</span></div><p id="app-tagline" class="font-label-md text-label-md text-secondary tracking-wide uppercase font-semibold">From Craft to Market — Powered by AI</p></div><p id="app-description" class="font-body-sm text-body-sm text-on-surface-variant max-w-xs pt-1">Bridging rural master artisans directly to ethical conscious collectors through assistive voice intelligence.</p></section>
+<!-- Multilingual Quick Selector Banner -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-space-xs text-on-surface">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+</div>
+<div>
+<h2 class="font-label-md text-label-md text-on-surface">Speak in your preferred language</h2>
+<p class="font-label-sm text-label-sm text-outline">Tap once to switch interface &amp; voice assistant</p>
+</div>
+</div>
+<button aria-label="Listen in selected language" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary active:scale-95 transition-transform shadow-sm" id="audio-preview-btn">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
+</button>
+</div>
+<!-- Language Pills Grid / Scroll -->
+<div class="flex items-center gap-2 overflow-x-auto py-1 no-scrollbar" id="lang-pill-container">
+<button class="lang-pill px-3.5 py-2 rounded-full font-label-md text-label-md flex items-center space-x-1.5 whitespace-nowrap bg-primary text-on-primary shadow-sm active:scale-95 transition-all" data-lang="kn" type="button">
+<span class="material-symbols-outlined text-[16px]">record_voice_over</span>
+<span class>ಕನ್ನಡ</span>
+</button>
+<button class="lang-pill px-3.5 py-2 rounded-full font-label-md text-label-md flex items-center space-x-1.5 whitespace-nowrap bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" data-lang="hi" type="button">
+<span class>हिन्दी</span>
+</button>
+<button class="lang-pill px-3.5 py-2 rounded-full font-label-md text-label-md flex items-center space-x-1.5 whitespace-nowrap bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" data-lang="en" type="button">
+<span class>English</span>
+</button>
+<button class="lang-pill px-3.5 py-2 rounded-full font-label-md text-label-md flex items-center space-x-1.5 whitespace-nowrap bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" data-lang="ta" type="button">
+<span class>தமிழ்</span>
+</button>
+<button class="lang-pill px-3.5 py-2 rounded-full font-label-md text-label-md flex items-center space-x-1.5 whitespace-nowrap bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" data-lang="te" type="button">
+<span class>తెలుగు</span>
+</button>
+</div>
+</section>
+<!-- Dual Journey Selection Cards -->
+<div class="flex flex-col space-y-space-md">
+<!-- CARD 1: Artisan Journey -->
+<article class="relative overflow-hidden rounded-xl bg-surface-container-low p-card-padding shadow-md transition-all active:shadow-sm">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed/30 rounded-bl-full pointer-events-none"></div>
+<div class="relative z-10 flex flex-col space-y-space-md">
+<!-- Badge & Visual Node -->
+<div class="flex items-start justify-between">
+<div class="w-14 h-14 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-[32px]">nest_eco_leaf</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm font-bold flex items-center space-x-1">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;">palette</span>
+<span class>Artisan &amp; Creator</span>
+</span>
+</div>
+<!-- Title & Artisan Context -->
+<div class="space-y-1">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">I&#39;m an Artisan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            I create handmade products and want to reach more customers without digital barriers or complex paperwork.
+          </p>
+</div>
+<!-- Visual Craft Workshop Preview Card -->
+<div class="relative h-28 w-full rounded-lg overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Close-up of weathered hands of a rural Indian pottery artisan shaping red terracotta clay on a spinning wooden wheel in sunlit rustic workshop courtyard with terracotta pots in the background, warm earthy tones, documentary craft photography style." src="https://lh3.googleusercontent.com/aida/ALJJyrDWNhHYZFY4_nq5FT3_ouYrMRGbnyqNq3AP8xccZaAOVHyF33oEm29H1SLD94454BkryutRgV3Eyv0SjEeDud7zXFzcUeijYcgBqD_JK2tGqNlGoLizqtxhCv5LM_ivFWqPh8PAEQKmlh3VQS10hMG96GxCM9whLMFsZXTGM4w3cDbZR_becvuvcMo2zoYjqPlK7kbOUE8uoASeTJhoy5x91TrYTaoERy5Sbv_4xIAghGkU7L4">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-2.5">
+<span class="text-white text-label-sm font-label-sm flex items-center space-x-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class>100% Direct Fair Value Realization</span>
+</span>
+</div>
+</div>
+<!-- Features Matrix -->
+<div class="space-y-2 bg-surface-container rounded-lg p-3">
+<div class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">mic</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-bold text-on-surface">Voice-to-catalog</span> in regional native dialect
+            </div>
+</div>
+<div class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">payments</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-bold text-on-surface">0% listing fee</span> — honest, transparent payouts
+            </div>
+</div>
+<div class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">language</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-bold text-on-surface">Automatic multi-market</span> translation &amp; global syndication
+            </div>
+</div>
+</div>
+<!-- CTA Button -->
+<button id="open-artisan-login" class="w-full h-[52px] bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center space-x-2 shadow-md hover:bg-primary-container active:scale-[0.98] transition-all cursor-pointer" type="button"><span id="artisan-cta-text" class>Continue as Artisan</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span></button>
+</div>
+</article>
+<!-- CARD 2: Buyer & Curator Journey -->
+<article class="relative overflow-hidden rounded-xl bg-surface-container-low p-card-padding shadow-md transition-all active:shadow-sm">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-fixed/30 rounded-bl-full pointer-events-none"></div>
+<div class="relative z-10 flex flex-col space-y-space-md">
+<!-- Badge & Visual Node -->
+<div class="flex items-start justify-between">
+<div class="w-14 h-14 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[32px]">storefront</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center space-x-1">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+<span class>Conscious Buyer &amp; Bulk Curator</span>
+</span>
+</div>
+<!-- Title & Buyer Context -->
+<div class="space-y-1">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">I&#39;m a Buyer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Discover verified authentic Indian crafts and connect directly with master rural artisan clusters.
+          </p>
+</div>
+<!-- Visual Craft Gallery Preview Card -->
+<div class="relative h-28 w-full rounded-lg overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Exquisite artisanal block printed cotton indigo textiles and brass handcrafted decorative artifacts neatly curated in a bright, modern architectural boutique gallery with unbleached organic linen backgrounds and warm natural lighting." src="https://lh3.googleusercontent.com/aida/ALJJyrDRNyEWBZHZ7Aa0O2goL3fMxbXgLZpy5Q2CLrTWMDf-n6dmtyGxXZURGeYKwkegor2Wt3iT-3nYiBg1fuXV8SFJfQvTBWjgQEmLeyYvHznbwbr00xSxL6cYWGny-dSAiqF8dHFOfCP5hBEB_bQYY-f0dnmTdaKcyzeJUJk0QTvHcG75s43fGBdeoAMz5Po3R6WpxSUciKznqjy-JVbEKHhrHmpbcf9ZapO4s4E2Dtkl2_FlT9s">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-2.5">
+<span class="text-white text-label-sm font-label-sm flex items-center space-x-1">
+<span class="material-symbols-outlined text-[14px]">history_edu</span>
+<span class>Provenance &amp; GI Heritage Verified</span>
+</span>
+</div>
+</div>
+<!-- Features Matrix -->
+<div class="space-y-2 bg-surface-container rounded-lg p-3">
+<div class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">domain</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-bold text-on-surface">Direct studio sourcing</span> — bypass intermediate layers
+            </div>
+</div>
+<div class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">loyalty</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-bold text-on-surface">Fair-trade verified stories</span> with photo provenance
+            </div>
+</div>
+<div class="flex items-start space-x-2">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">smart_toy</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<span class="font-bold text-on-surface">AI B2B bulk matching</span> with verified capacity tracking
+            </div>
+</div>
+</div>
+<!-- CTA Button -->
+<button id="open-buyer-login" class="w-full h-[52px] bg-surface-container-highest text-on-surface rounded-xl font-label-lg text-label-lg flex items-center justify-center space-x-2 shadow-sm hover:bg-surface-variant active:scale-[0.98] transition-all cursor-pointer" type="button"><span id="buyer-cta-text" class>Continue as Buyer</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span></button>
+</div>
+</article>
+</div>
+<!-- Bottom Helper Note -->
+<footer class="pt-space-xs text-center px-4">
+<div class="inline-flex items-center space-x-1.5 text-outline">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">
+        You can switch roles or change your preferred language anytime in settings.
+      </p>
+</div>
+</footer>
+</div>
+<script>
+  (function() {
+    const pills = document.querySelectorAll('.lang-pill');
+    const audioBtn = document.getElementById('audio-preview-btn');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => {
+          p.classList.remove('bg-primary', 'text-on-primary');
+          p.classList.add('bg-surface-container', 'text-on-surface');
+          const voiceIcon = p.querySelector('.material-symbols-outlined');
+          if (voiceIcon) voiceIcon.remove();
+        });
+
+        pill.classList.remove('bg-surface-container', 'text-on-surface');
+        pill.classList.add('bg-primary', 'text-on-primary');
+
+        const voiceSpan = document.createElement('span');
+        voiceSpan.className = 'material-symbols-outlined text-[16px]';
+        voiceSpan.textContent = 'record_voice_over';
+        pill.prepend(voiceSpan);
+      });
+    });
+
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        audioBtn.classList.add('scale-110');
+        setTimeout(() => {
+          audioBtn.classList.remove('scale-110');
+        }, 300);
+      });
+    }
+  })();
+</script><!-- Artisan Login Modal --><div id="artisan-modal" class="fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200 hidden" role="dialog" aria-modal="true"><div class="bg-surface rounded-t-3xl sm:rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 border border-outline-variant/30 transform transition-all"><div class="flex items-center justify-between border-b border-surface-container-highest pb-3"><div class="flex items-center space-x-2"><div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[22px]">nest_eco_leaf</span></div><div><h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Welcome, Artisan / ಸ್ವಾಗತ</h3><p class="font-label-sm text-label-sm text-outline">Sign in to voice-catalog &amp; fair payouts</p></div></div><button id="close-artisan-modal" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest"><span class="material-symbols-outlined text-[20px]">close</span></button></div><!-- Quick Demo Button (Highlighted) --><button id="demo-artisan-btn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center space-x-2 shadow-md hover:brightness-105 active:scale-[0.98] transition-all"><span class="material-symbols-outlined text-[20px]">bolt</span><span class>⚡ Try Demo Artisan (Lakshmi M. - Potter)</span></button><div class="flex items-center space-x-2 my-2"><div class="flex-1 h-[1px] bg-outline-variant/50"></div><span class="font-label-sm text-label-sm text-outline">OR SIGN IN</span><div class="flex-1 h-[1px] bg-outline-variant/50"></div></div><form id="artisan-form" class="space-y-3" onsubmit="event.preventDefault();"><div class="space-y-1"><label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Mobile Number or Email</label><input type="text" placeholder="+91 98765 43210 or artisan@craftbridge.in" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary"></div><div class="space-y-1"><label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Password / PIN</label><input type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary"></div><div class="pt-1 flex gap-2"><button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-[0.98]">Login</button><button type="button" class="flex-1 py-2.5 rounded-xl border border-outline bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-[0.98]">Create Account</button></div></form><div id="artisan-login-toast" class="hidden p-2.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed text-label-sm flex items-center space-x-2"><span class="material-symbols-outlined text-[18px]">check_circle</span><span class>Logged in as Lakshmi M. (Karnataka)! Redirecting...</span></div></div></div><!-- Buyer Login Modal --><div id="buyer-modal" class="fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200 hidden" role="dialog" aria-modal="true"><div class="bg-surface rounded-t-3xl sm:rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 border border-outline-variant/30 transform transition-all"><div class="flex items-center justify-between border-b border-surface-container-highest pb-3"><div class="flex items-center space-x-2"><div class="w-9 h-9 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[22px]">storefront</span></div><div><h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Welcome, Buyer / ಸ್ವಾಗತ</h3><p class="font-label-sm text-label-sm text-outline">Direct GI heritage sourcing &amp; B2B orders</p></div></div><button id="close-buyer-modal" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest"><span class="material-symbols-outlined text-[20px]">close</span></button></div><!-- Quick Demo Button (Highlighted) --><button id="demo-buyer-btn" class="w-full py-3 px-4 rounded-xl bg-tertiary text-on-tertiary font-label-lg text-label-lg flex items-center justify-center space-x-2 shadow-md hover:brightness-105 active:scale-[0.98] transition-all"><span class="material-symbols-outlined text-[20px]">bolt</span><span class>⚡ Try Demo Buyer (Boutique Curator)</span></button><div class="flex items-center space-x-2 my-2"><div class="flex-1 h-[1px] bg-outline-variant/50"></div><span class="font-label-sm text-label-sm text-outline">OR SIGN IN</span><div class="flex-1 h-[1px] bg-outline-variant/50"></div></div><form id="buyer-form" class="space-y-3" onsubmit="event.preventDefault();"><div class="space-y-1"><label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Work Email or Mobile</label><input type="text" placeholder="buyer@curatestudio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-tertiary"></div><div class="space-y-1"><label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Password</label><input type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-tertiary"></div><div class="pt-1 flex gap-2"><button type="submit" class="flex-1 py-2.5 rounded-xl bg-tertiary text-on-tertiary font-label-md text-label-md shadow-sm active:scale-[0.98]">Login</button><button type="button" class="flex-1 py-2.5 rounded-xl border border-outline bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-[0.98]">Create Account</button></div></form><div id="buyer-login-toast" class="hidden p-2.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed text-label-sm flex items-center space-x-2"><span class="material-symbols-outlined text-[18px]">check_circle</span><span class>Logged in as Ananya Heritage Boutique! Opening Catalog...</span></div></div></div><!-- Floating FAQ Chatbot Widget --><div class="fixed bottom-5 right-5 z-40 flex flex-col items-end"><!-- Chat Window Popup --><div id="faq-chat-window" class="hidden mb-3 w-80 sm:w-88 bg-surface rounded-2xl shadow-2xl border border-outline-variant/40 overflow-hidden flex flex-col max-h-[460px] animate-in fade-in slide-in-from-bottom-2"><div class="bg-primary text-on-primary p-3.5 flex items-center justify-between"><div class="flex items-center space-x-2"><span class="material-symbols-outlined text-[20px]">support_agent</span><div><div class="font-label-md font-bold text-[14px]">CraftBridge AI Assistant</div><div class="font-label-sm text-[11px] opacity-90">Always here to help</div></div></div><button id="close-faq-chat" class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 text-on-primary"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div id="faq-chat-messages" class="p-3 overflow-y-auto space-y-2.5 text-body-sm max-h-64 bg-surface-container-lowest"><div class="bg-surface-container p-2.5 rounded-xl rounded-tl-none text-on-surface text-[13px] leading-relaxed shadow-sm">Namaste! 🙏 Ask me any question regarding rural artisan onboarding, voice listing, or buyer orders.</div></div><div class="p-2.5 bg-surface-container border-t border-outline-variant/30 space-y-1.5"><div class="text-[11px] font-bold text-outline uppercase tracking-wider px-1">Quick Questions / ತ್ವರಿತ ಪ್ರಶ್ನೆಗಳು:</div><div class="flex flex-wrap gap-1"><button class="faq-quick-btn text-left text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-colors active:scale-95" data-q="how_add">How do I add a product?</button><button class="faq-quick-btn text-left text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-colors active:scale-95" data-q="voice_cat">How does voice catalog work?</button><button class="faq-quick-btn text-left text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-colors active:scale-95" data-q="fair_trade">What is fair-trade pricing?</button><button class="faq-quick-btn text-left text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface transition-colors active:scale-95" data-q="b2b_match">How does B2B matching work?</button></div></div></div><!-- Floating Trigger Button --><button id="faq-chat-btn" class="h-14 px-4 rounded-full bg-primary text-on-primary shadow-xl hover:bg-primary-container active:scale-95 transition-transform flex items-center space-x-2 border-2 border-white"><span class="material-symbols-outlined text-[24px]">chat</span><span class="font-label-md font-bold pr-1">FAQ &amp; Voice AI</span><span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span></button></div></main>
+
+</body></html>
