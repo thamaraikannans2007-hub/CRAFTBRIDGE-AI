@@ -4,12 +4,38 @@ from unittest.mock import patch
 from django.core.exceptions import ImproperlyConfigured
 from django.core.cache import cache
 from django.db import DatabaseError
+from django.test import override_settings
 from rest_framework import status
 from rest_framework.test import APITestCase
 
 from .models import User
 from config.settings import database_config
 from config.throttles import LoggedScopedRateThrottle
+
+
+class CorsPreflightTests(APITestCase):
+    @override_settings(CORS_ALLOWED_ORIGINS=["https://craftbridge-ai.vercel.app"])
+    def test_voice_transcription_preflight_allows_idempotency_header(self):
+        origin = "https://craftbridge-ai.vercel.app"
+        response = self.client.options(
+            "/api/ai/transcribe/",
+            HTTP_ORIGIN=origin,
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,content-type,idempotency-key",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response["Access-Control-Allow-Origin"], origin)
+        self.assertIn("idempotency-key", response["Access-Control-Allow-Headers"].lower())
+
+    def test_cors_middleware_precedes_common_middleware(self):
+        from django.conf import settings
+
+        middleware = settings.MIDDLEWARE
+        self.assertLess(
+            middleware.index("corsheaders.middleware.CorsMiddleware"),
+            middleware.index("django.middleware.common.CommonMiddleware"),
+        )
 
 
 class AccountAPITests(APITestCase):

@@ -11,6 +11,7 @@ import secrets
 from datetime import timedelta
 from datetime import datetime as DateTime
 
+from corsheaders.defaults import default_headers
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -201,6 +202,7 @@ def configured_origins(name: str, default: str = "") -> list[str]:
 CORS_ALLOWED_ORIGINS = configured_origins(
     "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 )
+CORS_ALLOW_HEADERS = (*default_headers, "idempotency-key")
 PUBLIC_WEB_URL = os.getenv("PUBLIC_WEB_URL", "").rstrip("/")
 if not PUBLIC_WEB_URL:
     PUBLIC_WEB_URL = CORS_ALLOWED_ORIGINS[0] if CORS_ALLOWED_ORIGINS else ("http://localhost:5173" if DEBUG else "")

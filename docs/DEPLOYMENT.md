@@ -40,7 +40,7 @@ Set `DJANGO_TRUST_PROXY_SSL_HEADER=true` only if the hosting proxy removes any c
 ## Build and deploy
 
 1. Review source and CI results. Protect the default branch and require CI before merge.
-2. Configure Vercel with **Root Directory** `frontend`, **Install Command** `npm ci`, **Build Command** `npm run build`, and **Output Directory** `dist`. Set `VITE_API_BASE_URL` to the deployed API URL expected by the frontend.
+2. Configure Vercel with **Root Directory** `frontend`, **Install Command** `npm ci`, **Build Command** `npm run build`, and **Output Directory** `dist`. `frontend/vercel.json` forwards `/api/*` to the Render API before the SPA catch-all rewrites frontend routes to `/index.html`. Set `VITE_API_BASE_URL` to the deployed API URL expected by the frontend; `/api` uses the Vercel proxy.
 3. Configure Render with **Root Directory** `backend`. The project dependencies are in `requirements.txt`; install them with `python -m pip install -r requirements.txt`.
 4. Run `python manage.py check --deploy` and `python manage.py collectstatic --noinput` from the Render service root (`backend/`) with production environment loaded.
 5. Review `python manage.py migrate --plan` using the Supabase direct connection URI. Apply migrations once as a deliberate deploy step using `python manage.py migrate`; do not run them at every worker startup.
